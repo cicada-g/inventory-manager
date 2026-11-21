@@ -1,0 +1,77 @@
+﻿RF,Modulo_funcional,Prioridad_RF,Modulo_diseno,HU_CU,Historia,Actor_principal,Prioridad_HU,Endpoint_SDD,Tablas_SRS,Caso_de_prueba,Metodo_verif,Estado
+RF-01,Autenticación,Alta,M-01,01,Iniciar sesión,Usuario registrado,Alta,`/auth/*`,"usuario, usuario_negocio",HU-01.VAL-n / EX-n  (por definir),P,Pendiente
+RF-02,Autenticación,Alta,M-01,01,Iniciar sesión,Usuario registrado,Alta,`/auth/*`,"usuario, usuario_negocio",HU-01.VAL-n / EX-n  (por definir),P,Pendiente
+RF-03,Autenticación,Media,M-01,02,Recuperar contraseña,Usuario registrado,Media,`/auth/*`,"usuario, recuperacion_contrasena",HU-02.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-04,Autenticación,Alta,M-01,03,Seleccionar y cambiar de negocio,Usuario autenticado,Alta,`/auth/*`,"negocio, usuario_negocio, rol",HU-03.VAL-n / EX-n  (por definir),P,Pendiente
+RF-05,Autenticación,Media,M-01,03,Seleccionar y cambiar de negocio,Usuario autenticado,Alta,`/auth/*`,"negocio, usuario_negocio, rol",HU-03.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-07,Autenticación,Alta,M-01,03,Seleccionar y cambiar de negocio,Usuario autenticado,Alta,`/auth/*`,"negocio, usuario_negocio, rol",HU-03.VAL-n / EX-n  (por definir),P,Pendiente
+RF-06,Autenticación,Media,M-01,04,Cerrar sesión,Usuario autenticado,Media,`/auth/*`,usuario,HU-04.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-08,Dashboard,Alta,M-02,05,Consultar el dashboard,"Administrador, Encargado, Auditor",Alta,"`/dashboard`, `/notificaciones`","producto, existencia, movimiento, bitacora_actividad",HU-05.VAL-n / EX-n  (por definir),P,Pendiente
+RF-09,Dashboard,Media,M-02,05,Consultar el dashboard,"Administrador, Encargado, Auditor",Alta,"`/dashboard`, `/notificaciones`","producto, existencia, movimiento, bitacora_actividad",HU-05.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-10,Dashboard,Media,M-02,05,Consultar el dashboard,"Administrador, Encargado, Auditor",Alta,"`/dashboard`, `/notificaciones`","producto, existencia, movimiento, bitacora_actividad",HU-05.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-11,Dashboard,Media,M-02,06,Consultar notificaciones de alerta,"Administrador, Encargado",Media,"`/dashboard`, `/notificaciones`","notificacion, producto, existencia",HU-06.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-13,Productos,Alta,M-03,07,Listar y filtrar productos,"Administrador, Encargado, Auditor",Alta,`/productos`,"producto, categoria, proveedor, existencia",HU-07.VAL-n / EX-n  (por definir),P,Pendiente
+RF-17,Productos,Alta,M-03,07,Listar y filtrar productos,"Administrador, Encargado, Auditor",Alta,`/productos`,"producto, categoria, proveedor, existencia",HU-07.VAL-n / EX-n  (por definir),P,Pendiente
+RF-12,Productos,Alta,M-03,08,Registrar producto,"Administrador, Encargado",Alta,`/productos`,"producto, categoria, proveedor, unidad_medida, bitacora_actividad",HU-08.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,08,Registrar producto,"Administrador, Encargado",Alta,`/bitacora`,"producto, categoria, proveedor, unidad_medida, bitacora_actividad",HU-08.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-14,Productos,Media,M-03,09,Consultar detalle de producto,"Administrador, Encargado, Auditor",Media,`/productos`,"producto, existencia, movimiento_detalle",HU-09.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-17,Productos,Alta,M-03,09,Consultar detalle de producto,"Administrador, Encargado, Auditor",Media,`/productos`,"producto, existencia, movimiento_detalle",HU-09.VAL-n / EX-n  (por definir),P,Pendiente
+RF-15,Productos,Alta,M-03,10,Editar producto,"Administrador, Encargado",Alta,`/productos`,"producto, bitacora_actividad",HU-10.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,10,Editar producto,"Administrador, Encargado",Alta,`/bitacora`,"producto, bitacora_actividad",HU-10.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-16,Productos,Media,M-03,11,Desactivar producto,"Administrador, Encargado",Media,`/productos`,"producto, bitacora_actividad",HU-11.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-55,Auditoría,Media,M-13,11,Desactivar producto,"Administrador, Encargado",Media,`/bitacora`,"producto, bitacora_actividad",HU-11.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-19,Categorías,Media,M-04,12,Consultar categorías,"Administrador, Encargado, Auditor",Media,`/categorias`,"categoria, producto",HU-12.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-18,Categorías,Alta,M-04,13,Registrar categoría,"Administrador, Encargado",Alta,`/categorias`,"categoria, bitacora_actividad",HU-13.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,13,Registrar categoría,"Administrador, Encargado",Alta,`/bitacora`,"categoria, bitacora_actividad",HU-13.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-20,Categorías,Media,M-04,14,Editar y desactivar categoría,"Administrador, Encargado",Media,`/categorias`,"categoria, producto, bitacora_actividad",HU-14.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-21,Categorías,Media,M-04,14,Editar y desactivar categoría,"Administrador, Encargado",Media,`/categorias`,"categoria, producto, bitacora_actividad",HU-14.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-55,Auditoría,Media,M-13,14,Editar y desactivar categoría,"Administrador, Encargado",Media,`/bitacora`,"categoria, producto, bitacora_actividad",HU-14.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-23,Proveedores,Media,M-05,15,Consultar proveedores y su detalle,"Administrador, Encargado, Auditor",Media,`/proveedores`,"proveedor, producto",HU-15.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-24,Proveedores,Media,M-05,15,Consultar proveedores y su detalle,"Administrador, Encargado, Auditor",Media,`/proveedores`,"proveedor, producto",HU-15.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-22,Proveedores,Alta,M-05,16,Registrar proveedor,"Administrador, Encargado",Alta,`/proveedores`,"proveedor, bitacora_actividad",HU-16.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,16,Registrar proveedor,"Administrador, Encargado",Alta,`/bitacora`,"proveedor, bitacora_actividad",HU-16.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-25,Proveedores,Media,M-05,17,Editar y desactivar proveedor,"Administrador, Encargado",Media,`/proveedores`,"proveedor, producto, bitacora_actividad",HU-17.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-55,Auditoría,Media,M-13,17,Editar y desactivar proveedor,"Administrador, Encargado",Media,`/bitacora`,"proveedor, producto, bitacora_actividad",HU-17.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-27,Almacenes,Media,M-06,18,Consultar almacenes y su detalle,"Administrador, Encargado, Auditor",Media,`/almacenes`,"almacen, existencia, movimiento",HU-18.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-28,Almacenes,Media,M-06,18,Consultar almacenes y su detalle,"Administrador, Encargado, Auditor",Media,`/almacenes`,"almacen, existencia, movimiento",HU-18.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-26,Almacenes,Alta,M-06,19,Registrar almacén,Administrador,Alta,`/almacenes`,"almacen, usuario, bitacora_actividad",HU-19.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,19,Registrar almacén,Administrador,Alta,`/bitacora`,"almacen, usuario, bitacora_actividad",HU-19.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-29,Almacenes,Media,M-06,20,Editar y desactivar almacén,Administrador,Media,`/almacenes`,"almacen, existencia, bitacora_actividad",HU-20.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-55,Auditoría,Media,M-13,20,Editar y desactivar almacén,Administrador,Media,`/bitacora`,"almacen, existencia, bitacora_actividad",HU-20.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-30,Inventario,Alta,M-07,21,Consultar existencias,"Administrador, Encargado, Operador, Auditor",Alta,"`/existencias`, `/ajustes`","existencia, producto, almacen, categoria",HU-21.VAL-n / EX-n  (por definir),P,Pendiente
+RF-17,Productos,Alta,M-03,21,Consultar existencias,"Administrador, Encargado, Operador, Auditor",Alta,`/productos`,"existencia, producto, almacen, categoria",HU-21.VAL-n / EX-n  (por definir),P,Pendiente
+RF-31,Inventario,Media,M-07,22,Consultar disponibilidad por almacén,"Administrador, Encargado, Operador, Auditor",Media,"`/existencias`, `/ajustes`","existencia, almacen, producto",HU-22.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-32,Inventario,Alta,M-07,23,Ajustar inventario,"Administrador, Encargado",Alta,"`/existencias`, `/ajustes`","movimiento, movimiento_detalle, motivo_movimiento, existencia",HU-23.VAL-n / EX-n  (por definir),P,Pendiente
+RF-35,Movimientos,Alta,M-08,23,Ajustar inventario,"Administrador, Encargado",Alta,`/movimientos`,"movimiento, movimiento_detalle, motivo_movimiento, existencia",HU-23.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,23,Ajustar inventario,"Administrador, Encargado",Alta,`/bitacora`,"movimiento, movimiento_detalle, motivo_movimiento, existencia",HU-23.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-33,Movimientos,Alta,M-08,24,Registrar entrada de mercancía,"Administrador, Encargado, Operador",Alta,`/movimientos`,"movimiento, movimiento_detalle, existencia, proveedor, producto, almacen",HU-24.VAL-n / EX-n  (por definir),P,Pendiente
+RF-35,Movimientos,Alta,M-08,24,Registrar entrada de mercancía,"Administrador, Encargado, Operador",Alta,`/movimientos`,"movimiento, movimiento_detalle, existencia, proveedor, producto, almacen",HU-24.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,24,Registrar entrada de mercancía,"Administrador, Encargado, Operador",Alta,`/bitacora`,"movimiento, movimiento_detalle, existencia, proveedor, producto, almacen",HU-24.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-34,Movimientos,Alta,M-08,25,Registrar salida de mercancía,"Administrador, Encargado, Operador, Vendedor",Alta,`/movimientos`,"movimiento, movimiento_detalle, motivo_movimiento, existencia",HU-25.VAL-n / EX-n  (por definir),P,Pendiente
+RF-35,Movimientos,Alta,M-08,25,Registrar salida de mercancía,"Administrador, Encargado, Operador, Vendedor",Alta,`/movimientos`,"movimiento, movimiento_detalle, motivo_movimiento, existencia",HU-25.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,25,Registrar salida de mercancía,"Administrador, Encargado, Operador, Vendedor",Alta,`/bitacora`,"movimiento, movimiento_detalle, motivo_movimiento, existencia",HU-25.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-36,Movimientos,Alta,M-08,26,Consultar el historial de movimientos,"Administrador, Encargado, Operador, Auditor",Alta,`/movimientos`,"movimiento, movimiento_detalle, usuario, almacen",HU-26.VAL-n / EX-n  (por definir),P,Pendiente
+RF-38,Movimientos,Baja,M-08,26,Consultar el historial de movimientos,"Administrador, Encargado, Operador, Auditor",Alta,`/movimientos`,"movimiento, movimiento_detalle, usuario, almacen",HU-26.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-37,Movimientos,Media,M-08,27,Consultar detalle de un movimiento,"Administrador, Encargado, Operador, Auditor",Media,`/movimientos`,"movimiento, movimiento_detalle, usuario, proveedor, almacen",HU-27.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-40,Usuarios,Media,M-09,28,Consultar usuarios y su detalle,"Administrador, Auditor",Media,`/usuarios`,"usuario, usuario_negocio, rol",HU-28.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-39,Usuarios,Alta,M-09,29,Registrar usuario,Administrador,Alta,`/usuarios`,"usuario, usuario_negocio, rol, bitacora_actividad",HU-29.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,29,Registrar usuario,Administrador,Alta,`/bitacora`,"usuario, usuario_negocio, rol, bitacora_actividad",HU-29.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-41,Usuarios,Media,M-09,30,Editar y desactivar usuario,Administrador,Media,`/usuarios`,"usuario, usuario_negocio, bitacora_actividad",HU-30.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-42,Usuarios,Media,M-09,30,Editar y desactivar usuario,Administrador,Media,`/usuarios`,"usuario, usuario_negocio, bitacora_actividad",HU-30.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-55,Auditoría,Media,M-13,30,Editar y desactivar usuario,Administrador,Media,`/bitacora`,"usuario, usuario_negocio, bitacora_actividad",HU-30.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-43,Roles y permisos,Media,M-10,31,Consultar roles y su detalle,Administrador,Media,`/roles`,"rol, rol_permiso, permiso, usuario_negocio",HU-31.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-44,Roles y permisos,Media,M-10,32,Crear rol personalizado,Administrador,Media,`/roles`,"rol, bitacora_actividad",HU-32.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-46,Roles y permisos,Media,M-10,32,Crear rol personalizado,Administrador,Media,`/roles`,"rol, bitacora_actividad",HU-32.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-55,Auditoría,Media,M-13,32,Crear rol personalizado,Administrador,Media,`/bitacora`,"rol, bitacora_actividad",HU-32.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-45,Roles y permisos,Alta,M-10,33,Configurar permisos de un rol,Administrador,Alta,`/roles`,"rol_permiso, permiso, rol, bitacora_actividad",HU-33.VAL-n / EX-n  (por definir),P,Pendiente
+RF-07,Autenticación,Alta,M-01,33,Configurar permisos de un rol,Administrador,Alta,`/auth/*`,"rol_permiso, permiso, rol, bitacora_actividad",HU-33.VAL-n / EX-n  (por definir),P,Pendiente
+RF-55,Auditoría,Media,M-13,33,Configurar permisos de un rol,Administrador,Alta,`/bitacora`,"rol_permiso, permiso, rol, bitacora_actividad",HU-33.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-47,Reportes,Alta,M-11,34,Generar reportes con filtros,"Administrador, Encargado, Auditor",Alta,`/reportes`,"producto, existencia, movimiento, movimiento_detalle, categoria, almacen",HU-34.VAL-n / EX-n  (por definir),P,Pendiente
+RF-48,Reportes,Alta,M-11,34,Generar reportes con filtros,"Administrador, Encargado, Auditor",Alta,`/reportes`,"producto, existencia, movimiento, movimiento_detalle, categoria, almacen",HU-34.VAL-n / EX-n  (por definir),P,Pendiente
+RF-49,Reportes,Media,M-11,34,Generar reportes con filtros,"Administrador, Encargado, Auditor",Alta,`/reportes`,"producto, existencia, movimiento, movimiento_detalle, categoria, almacen",HU-34.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-50,Reportes,Media,M-11,34,Generar reportes con filtros,"Administrador, Encargado, Auditor",Alta,`/reportes`,"producto, existencia, movimiento, movimiento_detalle, categoria, almacen",HU-34.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-51,Reportes,Media,M-11,35,Exportar reportes,"Administrador, Encargado",Media,`/reportes`,"producto, existencia, movimiento",HU-35.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-52,Configuración,Media,M-12,36,Configurar datos y preferencias del negocio,Administrador,Media,"`/negocio`, `/auth/me`","negocio, tipo_negocio, bitacora_actividad",HU-36.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-53,Configuración,Baja,M-12,36,Configurar datos y preferencias del negocio,Administrador,Media,"`/negocio`, `/auth/me`","negocio, tipo_negocio, bitacora_actividad",HU-36.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-55,Auditoría,Media,M-13,36,Configurar datos y preferencias del negocio,Administrador,Media,`/bitacora`,"negocio, tipo_negocio, bitacora_actividad",HU-36.VAL-n / EX-n  (por definir),P / D / I,Pendiente
+RF-54,Perfil,Baja,M-12,37,Consultar mi perfil,Usuario autenticado,Baja,"`/negocio`, `/auth/me`","usuario, usuario_negocio, rol, negocio",HU-37.VAL-n / EX-n  (por definir),P / D / I,Pendiente

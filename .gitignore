@@ -1,0 +1,34 @@
+# Dependencias
+node_modules/
+.pnp
+.pnp.js
+
+# Compilación
+dist/
+build/
+*.tsbuildinfo
+
+# Variables de entorno y secretos (nunca versionar)
+.env
+.env.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+
+# Pruebas y cobertura
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Bases de datos locales
+*.sql.gz
+dumps/

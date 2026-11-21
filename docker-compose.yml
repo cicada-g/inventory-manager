@@ -1,0 +1,106 @@
+# =============================================================================
+# Inventory Manager · despliegue (SDD AD-10, RNF-12, RNF-17, RNF-18)
+# =============================================================================
+# Nginx termina TLS y reparte el tráfico. La base de datos no se expone fuera
+# de la red interna.
+# =============================================================================
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: im_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-cambiar_esta_clave}
+      MYSQL_DATABASE: ${DB_NAME:-inventory_manager}
+      MYSQL_USER: ${DB_USER:-inventory_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-cambiar_esta_clave}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    volumes:
+      - db_data:/var/lib/mysql
+      # el esquema se monta solo la primera vez; para el seed usar db/seed.sql
+      - ./db/inventory_manager_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    ports:
+      - "127.0.0.1:3306:3306"     # solo local: la base no se expone (RNF-15)
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backup:
+    image: mysql:8.0
+    container_name: im_backup
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-inventory_manager}
+      DB_USER: ${DB_USER:-inventory_app}
+      DB_PASSWORD: ${DB_PASSWORD:-cambiar_esta_clave}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-30}
+    volumes:
+      - ./scripts/backup.sh:/usr/local/bin/backup.sh:ro
+      - backups:/backups
+    entrypoint: ["sh", "-c", "while true; do /usr/local/bin/backup.sh; sleep 86400; done"]
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: im_api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-inventory_manager}
+      DB_USER: ${DB_USER:-inventory_app}
+      DB_PASSWORD: ${DB_PASSWORD:-cambiar_esta_clave}
+      SESSION_SECRET: ${SESSION_SECRET:?definir SESSION_SECRET en .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      APP_URL: ${APP_URL:-https://localhost}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    expose:
+      - "3000"
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    container_name: im_web
+    restart: unless-stopped
+    depends_on:
+      - api
+    expose:
+      - "80"
+
+  nginx:
+    image: nginx:alpine
+    container_name: im_nginx
+    restart: unless-stopped
+    depends_on:
+      - api
+      - web
+    ports:
+      - "443:443"
+      - "80:80"        # redirige a HTTPS
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/certs:/etc/nginx/certs:ro
+    # Certificados de Let's Encrypt: usar el cliente certbot en el host
+    # o certificados autofirmados para el entorno de demostración.
+
+volumes:
+  db_data:
+  backups:
