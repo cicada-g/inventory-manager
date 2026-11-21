@@ -8,6 +8,22 @@
 
 ---
 
+## 0. Bitácora de avance
+
+| Fecha | Hito | Estado |
+| --- | --- | --- |
+| 21/11/2026 | Lectura del SRS v1.0 y el SDD v0.9, verificación del prototipo en el repositorio | **Hecho** |
+| 21/11/2026 | 13 puntos por cerrar detectados (8 de los documentos + 5 hallazgos propios) | **Documentado**, pendientes de firma |
+| 21/11/2026 | Decisiones del equipo: Escenario A, módulo por módulo, repositorio nuevo | **Firmado** (acta §0) |
+| 21/11/2026 | **Fase 1 — Base de datos**: esquema de 21 tablas reconstruido, validado en MySQL/MariaDB, idempotente, 15/15 verificaciones de integridad en OK | **Hecho** |
+| 21/11/2026 | Semilla de datos: 3 negocios, 16 usuarios, 500 productos, 2.212 movimientos de 6 meses, 709 existencias, 120 alertas | **Hecho** |
+| 21/11/2026 | Catálogo consolidado de VAL/EX (19 códigos documentados) y plantilla para las HU | **Hecho** |
+| — | Fase 2 — Cimientos de la API | **Siguiente** |
+
+**Lo que sigue, en orden:** Fase 2 (auth, sesiones, guards, aislamiento, bitácora) → primer módulo vertical completo (registrar una salida) → catálogo → interfaz → reportes → pruebas → despliegue.
+
+---
+
 ## 1. Lectura del proyecto en un minuto
 
 Inventory Manager es una aplicación web multiempresa que resuelve el control de existencias de pequeños y medianos negocios colombianos. El SRS define **55 requisitos funcionales (RF)**, **22 no funcionales (RNF)**, **37 historias de usuario (HU)**, **14 reglas de negocio (RN)**, **12 requisitos de datos (RD)** y 41 pantallas. El SDD define la arquitectura: monolito modular en capas con React + TypeScript (cliente), NestJS + TypeORM (API), MySQL 8.0 (datos), sesiones en servidor, RBAC verificado en cada endpoint, Docker Compose + Nginx con TLS.
@@ -32,6 +48,8 @@ El prototipo de 41 pantallas y el modelo de datos ya están listos. **Lo que fal
 ### Qué falta en el repositorio
 
 El SDD referencia tres artefactos que **no están en el repositorio público**: `inventory_manager_schema.sql` (19 tablas), `diagrama_er.svg` y `openapi.yaml`. El Parcial 1 contiene el diccionario de datos y las HU completas con sus validaciones y excepciones. **Sin esos tres insumos no se puede empezar la Fase 1**, porque las VAL/EX de cada HU son la especificación concreta que se convierte en código y en casos de prueba.
+
+> **Estado al 21/11/2026:** el repositorio público se revisó a fondo (2 ramas, **1 solo commit**, sin `api/`, sin `docs/` y sin ningún `.sql`). El esquema se **reconstruyó** desde el SRS §3.4, el SDD §5.1–5.4 y los ajustes AJ-01…AJ-06: 21 tablas, ejecutado dos veces seguidas sin errores y con las 15 verificaciones de integridad en OK. El **Parcial 1 sigue faltando** y es bloqueante para las VAL/EX de las historias que no aparecen en el SRS ni en el SDD (ver `docs/catalogo_val_ex.md`).
 
 ---
 
@@ -106,11 +124,12 @@ Estimaciones para 3 personas trabajando en paralelo (el calendario real se ajust
 - **Criterio de salida:** ningún punto abierto sin resolver; los tres documentos dicen lo mismo.
 - **Es la fase que más.save tiempo del proyecto.** Cada punto abierto que llega sin resolver a la Fase 3 cuesta días.
 
-### Fase 1 — Base de datos (2–3 días)
+### Fase 1 — Base de datos (2–3 días) — **COMPLETADA el 21/11/2026**
 
 - **Objetivo:** esquema final y ejecutable.
 - **Entregable:** `inventory_manager_schema.sql` con **21 tablas** (19 + `sesion` + `notificacion_lectura`) y los ajustes AJ-01…AJ-06 aplicados; `CHECK` de existencias ≥ 0, cantidad > 0, precio_venta ≥ precio_compra, stock_max ≥ stock_min; índices de SDD §5.2; claves foráneas `ON DELETE RESTRICT`; migraciones TypeORM versionadas; **datos de prueba** con 3 negocios (tienda, supermercado, veterinaria) × varios usuarios y ~500 productos con **6 meses de movimientos históricos** (imprescindible para que RF-09 y RF-50 tengan datos que mostrar); ER actualizado.
 - **Criterio de salida:** el script corre limpio en MySQL 8.0 dos veces seguidas (idempotente) y el seed deja el dashboard con datos verosímiles.
+- **Resultado real:** el esquema se ejecutó dos veces seguidas con **0 errores** y **21/21 tablas**; la semilla genera **3 negocios, 16 usuarios, 500 productos, 2.212 movimientos, 709 existencias y 120 alertas**; el script `db/scripts/verificar_datos.sql` da **15/15 verificaciones en OK** (no-negatividad, consecutivo sin huecos, coherencia existencia ↔ movimientos, unicidades, aislamiento por negocio, ajustes AJ y paridad con el prototipo). El stock de los 5 productos de la maqueta coincide exactamente con el prototipo del Taller N.º 9.
 
 ### Fase 2 — Cimientos de la API (3–4 días)
 

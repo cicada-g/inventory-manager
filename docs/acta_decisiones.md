@@ -7,6 +7,21 @@
 
 ---
 
+## 0. Decisiones tomadas por el equipo el 21 de noviembre de 2026
+
+Estas ya están firmes y no se vuelve a discutir en esta fase:
+
+| # | Decisión | Valor | Consecuencia práctica |
+| --- | --- | --- | --- |
+| **D-01** | **Alcance de la entrega** | **Escenario A — Núcleo sólido** | Fuera del núcleo: exportación PDF/Excel, roles personalizados y configuración fina de permisos. Se priorizan autenticación multiempresa, catálogo, existencias, ajustes, movimientos, dashboard, bitácora, aislamiento por negocio y pruebas de los flujos críticos |
+| **D-02** | **Ritmo de trabajo** | **Módulo por módulo con revisión** | La IA entrega un módulo completo (código + pruebas + contrato OpenAPI + resumen de supuestos); el equipo lo revisa contra el SRS y el SDD antes de fusionar |
+| **D-03** | **Repositorio** | **Nuevo repositorio para la implementación** | El repositorio actual (`cicada-g/inventory-manager`) conserva el prototipo del Taller N.º 9 como entregable. El nuevo arranca con `main` + `develop` + ramas por módulo |
+| **D-04** | **Insumos faltantes** | **No hay Parcial 1 ni `inventory_manager_schema.sql`** | El esquema se reconstruyó desde el SRS §3.4, el SDD §5.1–5.4 y los ajustes AJ-01…AJ-06 (21 tablas, 15/15 verificaciones de integridad en OK). El Parcial 1 sigue siendo **bloqueante** para las VAL/EX de las historias que no están en el SRS ni en el SDD: ver `docs/catalogo_val_ex.md` |
+
+**Pendiente de consulta al docente:** los puntos 14 a 18 de esta acta (alcance evaluable, prototipo estático como entregable aparte, fecha de entrega del software, infraestructura disponible y visibilidad del repositorio).
+
+---
+
 ## A. Puntos abiertos del SRS §6.3
 
 | # | Decisión | Recomendación | Estado | Motivo |
