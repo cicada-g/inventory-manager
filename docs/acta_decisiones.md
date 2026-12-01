@@ -66,6 +66,15 @@ Estas ya están firmes y no se vuelve a discutir en esta fase:
 | **14** | **Permiso para anular movimientos.** La matriz rol–módulo del SRS §4.2 da a todos los roles solo «consultar» el historial de movimientos: con la SRS tal como está, **nadie puede anular un movimiento**, pero RN-06 exige que se pueda | Crear el permiso `MOVIMIENTOS:EDITAR` y asignarlo al **Administrador** y al **Encargado de inventario**. Los demás roles no anulan | ☐ Aceptar ☐ Cambiar |
 | **15** | **Historia de usuario para la anulación.** El SRS define 37 HU y ninguna es la de anular movimientos | Proponer la **HU-38 «Anular movimiento»** con sus VAL y EX, siguiendo la plantilla de `docs/catalogo_val_ex.md` | ☐ Aceptar ☐ Cambiar |
 
+### Decisiones tomadas en la Fase 4
+
+| # | Decisión | Motivo |
+| --- | --- | --- |
+| **D-05** | **La exportación se genera en el servidor** (pdfkit + exceljs), no en el navegador | AD-11: así el permiso `REPORTES:EXPORTAR` se valida en el servidor y lo exportado es **exactamente** lo que el usuario filtra en pantalla |
+| **D-06** | **La lectura de las alertas es por usuario** (`notificacion_lectura`) | AJ-05: antes, si alguien leía la alerta, desaparecía para los demás del negocio |
+| **D-07** | **El nombre del archivo exportado lleva negocio, fecha y usuario** | RN-35.3 |
+| **D-08** | **Se crea el permiso `MOVIMIENTOS:EDITAR`** y se asigna al Administrador y al Encargado | Sin él, RN-06 es imposible de cumplir (punto 14 de esta acta) |
+
 ---
 
 ## D. Decisiones de trabajo interno

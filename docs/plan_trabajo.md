@@ -21,7 +21,8 @@
 | 21/11/2026 | **Revisión de cimientos**: 9 invariantes de aislamiento que el DDL no expresa, documentados y verificados | **Hecho** |
 | 21/11/2026 | **Fase 2 — Cimientos de la API**: autenticación, sesiones, guards, permisos, bitácora y aislamiento | **Hecho** — 19/19 pruebas contra MySQL real |
 | 01/12/2026 | **Fase 3 — Catálogo, existencias y movimientos**: productos, categorías, proveedores, almacenes, existencias, entradas, salidas, ajustes y anulación | **Hecho** — 41/41 pruebas, incluida la de concurrencia |
-| — | Fase 4 — Dashboard, reportes, exportación, notificaciones y usuarios/roles | **Siguiente** |
+| 01/12/2026 | **Fase 4 — Dashboard, reportes, exportación, notificaciones, usuarios y roles** | **Hecho** — 61/61 pruebas |
+| — | Fase 5 — Interfaz React (41 pantallas) y Fase 6 — pruebas y trazabilidad | **Siguiente** |
 
 **Lo que sigue, en orden:** Fase 2 (auth, sesiones, guards, aislamiento, bitácora) → primer módulo vertical completo (registrar una salida) → catálogo → interfaz → reportes → pruebas → despliegue.
 

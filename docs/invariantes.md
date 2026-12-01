@@ -97,6 +97,8 @@ en el verificador.
 | E-11 | La matriz rol-modulo del SRS no da permiso de anulacion a **ningun** rol | Anular un movimiento daba 403 a todo el mundo, incluido el administrador |
 | E-12 | El detalle del producto llamaba `existencias` a un numero y a una lista | La interfaz recibia un tipo distinto segun el endpoint |
 | E-13 | `leftJoin` sin `AndSelect` en los listados | Los nombres de categoria, proveedor y almacen salian `null` |
+| E-14 | `@Query()` sin nombre junto a `@Query('formato')` en el mismo endpoint | La exportacion de reportes fallaba con 400: el validador recibia los demas parametros de la URL |
+| E-15 | `save()` no carga las relaciones de TypeORM | La respuesta de crear usuario salia con todos los campos en `null` |
 
 ### 5.1 Hallazgos de la revision de la Fase 3
 

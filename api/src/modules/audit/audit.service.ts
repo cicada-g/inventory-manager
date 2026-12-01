@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { EntityManager, Repository } from 'typeorm';
 import { BitacoraActividadEntity } from '../../database/entities/bitacora_actividad.entity';
+import { PaginacionDto } from '../../common/dto/paginacion.dto';
 
 export interface RegistroAuditoria {
   negocioId: number | null;
@@ -52,5 +53,37 @@ export class AuditService {
     }
 
     await this.repo.insert(datos);
+  }
+
+  /** Consulta de la bitacora: solo lectura (RNF-19). */
+  async listar(
+    negocioId: number,
+    paginacion: PaginacionDto,
+  ): Promise<{ total: number; pagina: number; size: number; registros: Record<string, unknown>[] }> {
+    const qb = this.repo
+      .createQueryBuilder('b')
+      .where('b.negocio_id = :negocioId', { negocioId });
+
+    const total = await qb.getCount();
+    const registros = await qb
+      .orderBy('b.id', 'DESC')
+      .skip(paginacion.limite)
+      .take(paginacion.size)
+      .getMany();
+
+    return {
+      total,
+      pagina: paginacion.page,
+      size: paginacion.size,
+      registros: registros.map((registro) => ({
+        id: Number(registro.id),
+        accion: registro.accion,
+        entidad: registro.entidad,
+        entidadId: registro.entidadId,
+        descripcion: registro.descripcion,
+        usuario: registro.usuarioEmail,
+        fecha: registro.creadaEn,
+      })),
+    };
   }
 }

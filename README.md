@@ -111,6 +111,16 @@ el negocio activo viaja en la sesión, nunca en la URL (RN-03).
 | `POST` | `/movimientos/ajustes` | Ajuste de inventario (RF-32) | `AJUSTES:CREAR` |
 | `POST` | `/movimientos/:id/anular` | Anulación con movimiento contrario (RN-06) | `MOVIMIENTOS:EDITAR` |
 | `GET` | `/movimientos` · `/movimientos/:id` | Historial con filtros y detalle | `MOVIMIENTOS:CONSULTAR` |
+| `GET` | `/dashboard` | Indicadores, gráfica de 6 meses, últimos movimientos y actividad | `DASHBOARD:CONSULTAR` |
+| `GET` | `/notificaciones` | Alertas del negocio con el contador de no leídas | `DASHBOARD:CONSULTAR` |
+| `PATCH` | `/notificaciones/:id/leida` | Marca una alerta como leída (solo para ese usuario) | `DASHBOARD:CONSULTAR` |
+| `GET` | `/reportes/inventario` · `/stock-bajo` · `/movimientos` · `/entradas-salidas` | Reportes filtrados (RF-47 a RF-50) | `REPORTES:CONSULTAR` |
+| `GET` | `/reportes/exportar` | Exporta a PDF o XLSX (se genera en el servidor) | `REPORTES:EXPORTAR` |
+| `GET` | `/usuarios` · `/usuarios/:id` | Usuarios del negocio con su rol y estado | `USUARIOS:CONSULTAR` |
+| `POST` `PUT` `PATCH` | `/usuarios` | Alta, edición y desactivación (RN-09) | `USUARIOS:CREAR` `…:EDITAR` `…:ELIMINAR` |
+| `GET` | `/roles` · `/roles/:id` · `/roles/:id/permisos` | Roles del negocio y su matriz de permisos | `ROLES:CONSULTAR` |
+| `POST` `PUT` `DELETE` | `/roles` · `/roles/:id/permisos` | Rol personalizado y matriz de permisos (RF-44 a RF-46) | `ROLES:CREAR` `…:EDITAR` `…:ELIMINAR` |
+| `GET` | `/bitacora` | Bitácora de auditoría (solo lectura, RNF-19) | `AUDITORIA:CONSULTAR` |
 | `GET` | `/health` | Estado del servicio y de la base de datos | público |
 
 Documentación interactiva: `http://localhost:3000/api/docs`.
@@ -138,7 +148,7 @@ Todas las respuestas de error usan el mismo formato (`SDD §4.3`):
 
 ```bash
 sh db/scripts/preparar_base_pruebas.sh   # base de pruebas + verificación
-cd api && npm run test:e2e                 # 41 pruebas de extremo a extremo
+cd api && npm run test:e2e                 # 61 pruebas de extremo a extremo
 ```
 
 Las pruebas corren contra MySQL real, no contra simuladores: login, bloqueo de
@@ -165,8 +175,9 @@ aislamiento entre negocios.
 | Datos de prueba | **Hecho** — 3 negocios, 6 meses de historial verificado |
 | API REST | **Fase 2 hecha** — autenticación, sesiones, permisos, bitácora y aislamiento |
 | Módulos de catálogo y movimientos | **Fase 3 hecha** — productos, categorías, proveedores, almacenes, existencias, entradas, salidas, ajustes y anulación |
+| Dashboard, reportes, exportación, usuarios y roles | **Fase 4 hecha** — con PDF y XLSX generados en el servidor |
 | Aplicación web React | Pendiente (Fase 5) |
-| Pruebas | **41/41 de extremo a extremo en verde** contra MySQL real |
+| Pruebas | **61/61 de extremo a extremo en verde** contra MySQL real |
 | Despliegue y manuales | Pendiente |
 
 ## Alcance de la entrega
