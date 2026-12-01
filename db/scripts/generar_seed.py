@@ -105,6 +105,7 @@ PERMISOS = [
     ("SALIDAS",     "CONSULTAR", "Ver historial de salidas"),
     ("SALIDAS",     "CREAR",     "Registrar salidas de mercancía"),
     ("MOVIMIENTOS", "CONSULTAR", "Ver el historial de movimientos"),
+    ("MOVIMIENTOS", "EDITAR", "Anular movimientos de inventario"),
     ("USUARIOS",    "CONSULTAR", "Ver usuarios del negocio"),
     ("USUARIOS",    "CREAR",     "Registrar usuarios"),
     ("USUARIOS",    "EDITAR",    "Editar usuarios"),
@@ -130,7 +131,7 @@ MATRIZ_ROLES = {
                       "ALMACENES:CONSULTAR", "ALMACENES:CREAR", "ALMACENES:EDITAR", "ALMACENES:ELIMINAR",
                       "INVENTARIO:CONSULTAR", "AJUSTES:CONSULTAR", "AJUSTES:CREAR",
                       "ENTRADAS:CONSULTAR", "ENTRADAS:CREAR", "SALIDAS:CONSULTAR", "SALIDAS:CREAR",
-                      "MOVIMIENTOS:CONSULTAR",
+                      "MOVIMIENTOS:CONSULTAR", "MOVIMIENTOS:EDITAR",
                       "USUARIOS:CONSULTAR", "USUARIOS:CREAR", "USUARIOS:EDITAR", "USUARIOS:ELIMINAR",
                       "ROLES:CONSULTAR", "ROLES:CREAR", "ROLES:EDITAR", "ROLES:ELIMINAR",
                       "REPORTES:CONSULTAR", "REPORTES:EXPORTAR",
@@ -143,7 +144,7 @@ MATRIZ_ROLES = {
                              "ALMACENES:CONSULTAR",
                              "INVENTARIO:CONSULTAR", "AJUSTES:CONSULTAR", "AJUSTES:CREAR",
                              "ENTRADAS:CONSULTAR", "ENTRADAS:CREAR", "SALIDAS:CONSULTAR", "SALIDAS:CREAR",
-                             "MOVIMIENTOS:CONSULTAR",
+                             "MOVIMIENTOS:CONSULTAR", "MOVIMIENTOS:EDITAR",
                              "REPORTES:CONSULTAR", "REPORTES:EXPORTAR",
                              "PERFIL:CONSULTAR"],
     "OPERADOR": ["INVENTARIO:CONSULTAR",
@@ -771,6 +772,19 @@ for (mid, nid, num, tipo, estado, f, prov, usr, obs) in vals:
     valores.append(f"  ({mid}, {nid}, {q(num)}, {q(tipo)}, {q(estado)}, {q(f)}, {q(prov)}, {usr},"
                    f" {q(obs)}, {costo.get(mid, 0):.2f}, {q(str(f) + ' 08:30:00')})")
 w(",\n".join(valores) + ";")
+
+# el consecutivo de cada negocio debe quedar en el ultimo numero usado: si no,
+# la API generaria un MOV-0001 que ya existe (choque de llave unica)
+maximo_por_negocio = {}
+for mid, nid, numero, *_rest in mov_rows:
+    if numero.endswith('-AN'):
+        continue
+    actual = maximo_por_negocio.get(nid, 0)
+    maximo_por_negocio[nid] = max(actual, int(numero.split('-')[1]))
+w("UPDATE negocio SET consecutivo_movimiento = CASE id")
+for nid, maximo in sorted(maximo_por_negocio.items()):
+    w(f"    WHEN {nid} THEN {maximo}")
+w("    ELSE consecutivo_movimiento END;")
 
 w("INSERT INTO movimiento_detalle (movimiento_id, negocio_id, producto_id, almacen_id,")
 w("                                cantidad, costo_unitario, cantidad_anterior, signo) VALUES")

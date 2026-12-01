@@ -11,6 +11,12 @@ import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { HealthController } from './modules/health/health.controller';
 import { NegociosModule } from './modules/negocios/negocios.module';
+import { MovimientosModule } from './modules/movimientos/movimientos.module';
+import { CategoriasModule } from './modules/categorias/categorias.module';
+import { ProveedoresModule } from './modules/proveedores/proveedores.module';
+import { AlmacenesModule } from './modules/almacenes/almacenes.module';
+import { ProductosModule } from './modules/productos/productos.module';
+import { ExistenciasModule } from './modules/existencias/existencias.module';
 
 @Module({
   imports: [
@@ -19,6 +25,12 @@ import { NegociosModule } from './modules/negocios/negocios.module';
     AuthModule,
     AuditModule,
     NegociosModule,
+    MovimientosModule,
+    CategoriasModule,
+    ProveedoresModule,
+    AlmacenesModule,
+    ProductosModule,
+    ExistenciasModule,
   ],
   controllers: [HealthController],
   providers: [

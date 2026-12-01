@@ -93,4 +93,16 @@ en el verificador.
 | E-07 | `tsconfig` compilaba `test/` y dejaba el artefacto en `dist/src/` | El `start:prod` no encontraba el archivo y el caché de TypeORMMintiía emitir |
 | E-08 | `ultimo_acceso` se guardaba como fecha sin hora | `DATETIME` truncado a medianoche |
 | E-09 | `ConfigService` devolvia cadenas y `bcrypt.hash` recibia `'10'` en vez de `10` | **La recuperacion de contrasena fallaba con 500 en produccion** |
+| E-10 | La semilla dejaba `negocio.consecutivo_movimiento` en 0 | La API generaba un MOV-0001 que ya existia: 409 en el primer movimiento |
+| E-11 | La matriz rol-modulo del SRS no da permiso de anulacion a **ningun** rol | Anular un movimiento daba 403 a todo el mundo, incluido el administrador |
+| E-12 | El detalle del producto llamaba `existencias` a un numero y a una lista | La interfaz recibia un tipo distinto segun el endpoint |
+| E-13 | `leftJoin` sin `AndSelect` en los listados | Los nombres de categoria, proveedor y almacen salian `null` |
+
+### 5.1 Hallazgos de la revision de la Fase 3
+
+| # | Hallazgo | Decision tomada |
+| --- | --- | --- |
+| H-01 | **La matriz rol-modulo del SRS (4.2) no incluye el permiso de anular movimientos.** Ningun rol puede anular nada, pero RN-06 exige que los movimientos se anulen | Se creo el permiso `MOVIMIENTOS:EDITAR` y se asigno al Administrador y al Encargado de inventario. **Queda pendiente de confirmacion del docente (acta, punto 14)** |
+| H-02 | El SRS no tiene historia de usuario para anular movimientos (son 37 HU y ninguna es la de anulacion) | Se propone la **HU-38 «Anular movimiento»** (acta, punto 15) |
+| H-03 | Los movimientos son inmutables (RN-06) pero las pruebas los borraban al limpiar | Las pruebas ya no borran movimientos: dejarian huecos en la numeracion, porque el consecutivo del negocio ya avanzo |
 

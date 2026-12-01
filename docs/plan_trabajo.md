@@ -20,7 +20,8 @@
 | 21/11/2026 | Catálogo consolidado de VAL/EX (19 códigos documentados) y plantilla para las HU | **Hecho** |
 | 21/11/2026 | **Revisión de cimientos**: 9 invariantes de aislamiento que el DDL no expresa, documentados y verificados | **Hecho** |
 | 21/11/2026 | **Fase 2 — Cimientos de la API**: autenticación, sesiones, guards, permisos, bitácora y aislamiento | **Hecho** — 19/19 pruebas contra MySQL real |
-| — | Fase 3 — Módulos de catálogo y el primer movimiento end-to-end | **Siguiente** |
+| 01/12/2026 | **Fase 3 — Catálogo, existencias y movimientos**: productos, categorías, proveedores, almacenes, existencias, entradas, salidas, ajustes y anulación | **Hecho** — 41/41 pruebas, incluida la de concurrencia |
+| — | Fase 4 — Dashboard, reportes, exportación, notificaciones y usuarios/roles | **Siguiente** |
 
 **Lo que sigue, en orden:** Fase 2 (auth, sesiones, guards, aislamiento, bitácora) → primer módulo vertical completo (registrar una salida) → catálogo → interfaz → reportes → pruebas → despliegue.
 
@@ -141,7 +142,7 @@ Estimaciones para 3 personas trabajando en paralelo (el calendario real se ajust
 - **Resultado real:** la API arranca, se conecta a MySQL y responde. **19/19 pruebas de extremo a extremo en verde** contra MySQL real (no simuladores): login y cookie, elección de negocio, mensaje genérico ante credenciales erróneas, bloqueo tras 5 intentos, cuenta inactiva, sesión obligatoria, cambio de negocio, aislamiento entre negocios (404, no 403), permisos verificados en el servidor, cierre de sesión, perfil, bitácora de auditoría y recuperación de contraseña. El verificador de datos subió de 15 a **25 comprobaciones, todas en OK**.
 - **Bugs encontrados y corregidos durante la fase:** 8 (ver `docs/invariantes.md`, sección 5). Los tres graves: el decorador de permisos generaba una clave mal formada y bloqueaba al administrador; `RateLimitService` no se podía inyectar en Nest; el guard global pedía repositorios fuera de su scope. Los tres habrían hecho que la API **no arrancara** o que fallara en producción.
 
-### Fase 3 — Módulos núcleo (8–10 días)
+### Fase 3 — Módulos núcleo (8–10 días) — **COMPLETADA el 01/12/2026**
 
 Vertical slices, en este orden por valor:
 

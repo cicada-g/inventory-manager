@@ -119,6 +119,8 @@ export class SessionGuard implements CanActivate {
       rolNombre,
       permisos,
       recordar: sesion.recordar === 1,
+      ip: peticion.ip ?? null,
+      userAgent: peticion.headers?.['user-agent'] ?? null,
     };
 
     return true;

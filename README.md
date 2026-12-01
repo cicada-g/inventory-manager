@@ -100,6 +100,17 @@ el negocio activo viaja en la sesión, nunca en la URL (RN-03).
 | `POST` | `/auth/restablecer` | Restablece la contraseña con el token | público |
 | `GET` | `/negocio` | Datos del negocio activo | sesión |
 | `PUT` | `/negocio` | Edita los datos del negocio | `CONFIGURACION:EDITAR` |
+| `GET` | `/categorias` · `/proveedores` · `/almacenes` | Listado con búsqueda, filtro y paginación | `…:CONSULTAR` |
+| `POST` `PUT` `PATCH` | `/categorias` · `/proveedores` · `/almacenes` | Alta, edición y desactivación | `…:CREAR` `…:EDITAR` `…:ELIMINAR` |
+| `GET` | `/productos` | Listado con estado **calculado** y filtros | `PRODUCTOS:CONSULTAR` |
+| `POST` `PUT` `PATCH` | `/productos` | Alta, edición y desactivación (RN-12, RN-05) | `PRODUCTOS:CREAR` `…:EDITAR` `…:ELIMINAR` |
+| `GET` | `/existencias` | Existencias por producto y almacén | `INVENTARIO:CONSULTAR` |
+| `GET` | `/existencias/productos/:id` | Disponibilidad de un producto por almacén | `INVENTARIO:CONSULTAR` |
+| `POST` | `/movimientos/entradas` | Entrada de mercancía (RF-33) | `ENTRADAS:CREAR` |
+| `POST` | `/movimientos/salidas` | Salida de mercancía (RF-34) | `SALIDAS:CREAR` |
+| `POST` | `/movimientos/ajustes` | Ajuste de inventario (RF-32) | `AJUSTES:CREAR` |
+| `POST` | `/movimientos/:id/anular` | Anulación con movimiento contrario (RN-06) | `MOVIMIENTOS:EDITAR` |
+| `GET` | `/movimientos` · `/movimientos/:id` | Historial con filtros y detalle | `MOVIMIENTOS:CONSULTAR` |
 | `GET` | `/health` | Estado del servicio y de la base de datos | público |
 
 Documentación interactiva: `http://localhost:3000/api/docs`.
@@ -127,7 +138,7 @@ Todas las respuestas de error usan el mismo formato (`SDD §4.3`):
 
 ```bash
 sh db/scripts/preparar_base_pruebas.sh   # base de pruebas + verificación
-cd api && npm run test:e2e                 # 19 pruebas de extremo a extremo
+cd api && npm run test:e2e                 # 41 pruebas de extremo a extremo
 ```
 
 Las pruebas corren contra MySQL real, no contra simuladores: login, bloqueo de
@@ -153,9 +164,9 @@ aislamiento entre negocios.
 | Modelo de datos | **Hecho** — 21 tablas, validado, 25/25 verificaciones de integridad en OK |
 | Datos de prueba | **Hecho** — 3 negocios, 6 meses de historial verificado |
 | API REST | **Fase 2 hecha** — autenticación, sesiones, permisos, bitácora y aislamiento |
-| Módulos de catálogo y movimientos | Pendiente (Fase 3) |
-| Aplicación web React | Pendiente |
-| Pruebas | **19/19 de extremo a extremo en verde** contra MySQL real |
+| Módulos de catálogo y movimientos | **Fase 3 hecha** — productos, categorías, proveedores, almacenes, existencias, entradas, salidas, ajustes y anulación |
+| Aplicación web React | Pendiente (Fase 5) |
+| Pruebas | **41/41 de extremo a extremo en verde** contra MySQL real |
 | Despliegue y manuales | Pendiente |
 
 ## Alcance de la entrega

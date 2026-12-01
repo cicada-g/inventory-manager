@@ -17,6 +17,8 @@ export interface RequestContext {
   /** Claves con el formato MODULO:ACCION (RF-45). */
   permisos: Set<string>;
   recordar: boolean;
+  ip: string | null;
+  userAgent: string | null;
 }
 
 export interface RequestConUsuario extends Request {

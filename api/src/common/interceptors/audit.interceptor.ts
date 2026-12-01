@@ -3,6 +3,7 @@ import { Reflector } from '@nestjs/core';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { AUDIT_KEY, MetadatosAuditoria } from '../decorators/audit.decorator';
+import { AUDIT_IN_TRANSACTION_KEY } from '../decorators/audit-in-transaction.decorator';
 import { RequestConUsuario } from '../contexto/request-context';
 import { AuditService } from '../../modules/audit/audit.service';
 
@@ -24,12 +25,15 @@ export class AuditInterceptor implements NestInterceptor {
   ) {}
 
   intercept(contexto: ExecutionContext, siguiente: CallHandler): Observable<unknown> {
-    const metadatos = this.reflector.getAllAndOverride<MetadatosAuditoria>(AUDIT_KEY, [
-      contexto.getHandler(),
-      contexto.getClass(),
-    ]);
+    const objetivos = [contexto.getHandler(), contexto.getClass()];
+    const metadatos = this.reflector.getAllAndOverride<MetadatosAuditoria>(AUDIT_KEY, objetivos);
 
     if (!metadatos) {
+      return siguiente.handle();
+    }
+
+    // la auditoria ya se escribio dentro de la transaccion de la operacion
+    if (this.reflector.getAllAndOverride<boolean>(AUDIT_IN_TRANSACTION_KEY, objetivos)) {
       return siguiente.handle();
     }
 

@@ -59,6 +59,13 @@ Estas ya están firmes y no se vuelve a discutir en esta fase:
 | 17 | ¿Qué.Infrastructure hay disponible (servidor con dominio y TLS, SMTP, correo de la institución)? | | ☐ Pendiente |
 | 18 | ¿El repositorio sigue siendo público o se crea uno nuevo para la implementación? | | ☐ Pendiente |
 
+### 14–15. Hallazgos de la Fase 3 (implementados, pendientes de ratificación)
+
+| # | Decisión | Propuesta | Estado |
+| --- | --- | --- | --- |
+| **14** | **Permiso para anular movimientos.** La matriz rol–módulo del SRS §4.2 da a todos los roles solo «consultar» el historial de movimientos: con la SRS tal como está, **nadie puede anular un movimiento**, pero RN-06 exige que se pueda | Crear el permiso `MOVIMIENTOS:EDITAR` y asignarlo al **Administrador** y al **Encargado de inventario**. Los demás roles no anulan | ☐ Aceptar ☐ Cambiar |
+| **15** | **Historia de usuario para la anulación.** El SRS define 37 HU y ninguna es la de anular movimientos | Proponer la **HU-38 «Anular movimiento»** con sus VAL y EX, siguiendo la plantilla de `docs/catalogo_val_ex.md` | ☐ Aceptar ☐ Cambiar |
+
 ---
 
 ## D. Decisiones de trabajo interno

@@ -89,20 +89,21 @@ INSERT INTO permiso (id, modulo, accion, descripcion) VALUES
   (23, 'SALIDAS', 'CONSULTAR', 'Ver historial de salidas'),
   (24, 'SALIDAS', 'CREAR', 'Registrar salidas de mercancía'),
   (25, 'MOVIMIENTOS', 'CONSULTAR', 'Ver el historial de movimientos'),
-  (26, 'USUARIOS', 'CONSULTAR', 'Ver usuarios del negocio'),
-  (27, 'USUARIOS', 'CREAR', 'Registrar usuarios'),
-  (28, 'USUARIOS', 'EDITAR', 'Editar usuarios'),
-  (29, 'USUARIOS', 'ELIMINAR', 'Desactivar y reactivar usuarios'),
-  (30, 'ROLES', 'CONSULTAR', 'Ver roles y permisos'),
-  (31, 'ROLES', 'CREAR', 'Crear roles personalizados'),
-  (32, 'ROLES', 'EDITAR', 'Configurar permisos de un rol'),
-  (33, 'ROLES', 'ELIMINAR', 'Eliminar roles personalizados sin usuarios'),
-  (34, 'REPORTES', 'CONSULTAR', 'Ver reportes'),
-  (35, 'REPORTES', 'EXPORTAR', 'Exportar reportes a PDF y Excel'),
-  (36, 'CONFIGURACION', 'CONSULTAR', 'Ver la configuración del negocio'),
-  (37, 'CONFIGURACION', 'EDITAR', 'Editar los datos del negocio'),
-  (38, 'PERFIL', 'CONSULTAR', 'Ver y editar el perfil propio'),
-  (39, 'AUDITORIA', 'CONSULTAR', 'Consultar la bitácora de auditoría');
+  (26, 'MOVIMIENTOS', 'EDITAR', 'Anular movimientos de inventario'),
+  (27, 'USUARIOS', 'CONSULTAR', 'Ver usuarios del negocio'),
+  (28, 'USUARIOS', 'CREAR', 'Registrar usuarios'),
+  (29, 'USUARIOS', 'EDITAR', 'Editar usuarios'),
+  (30, 'USUARIOS', 'ELIMINAR', 'Desactivar y reactivar usuarios'),
+  (31, 'ROLES', 'CONSULTAR', 'Ver roles y permisos'),
+  (32, 'ROLES', 'CREAR', 'Crear roles personalizados'),
+  (33, 'ROLES', 'EDITAR', 'Configurar permisos de un rol'),
+  (34, 'ROLES', 'ELIMINAR', 'Eliminar roles personalizados sin usuarios'),
+  (35, 'REPORTES', 'CONSULTAR', 'Ver reportes'),
+  (36, 'REPORTES', 'EXPORTAR', 'Exportar reportes a PDF y Excel'),
+  (37, 'CONFIGURACION', 'CONSULTAR', 'Ver la configuración del negocio'),
+  (38, 'CONFIGURACION', 'EDITAR', 'Editar los datos del negocio'),
+  (39, 'PERFIL', 'CONSULTAR', 'Ver y editar el perfil propio'),
+  (40, 'AUDITORIA', 'CONSULTAR', 'Consultar la bitácora de auditoría');
 
 -- ---------------------------------------------------------------------------
 -- Roles predeterminados y su matriz de permisos (SRS §4.2)
@@ -153,6 +154,7 @@ INSERT INTO rol_permiso (rol_id, permiso_id) VALUES
   (1, 37),
   (1, 38),
   (1, 39),
+  (1, 40),
   (2, 1),
   (2, 2),
   (2, 3),
@@ -175,20 +177,21 @@ INSERT INTO rol_permiso (rol_id, permiso_id) VALUES
   (2, 23),
   (2, 24),
   (2, 25),
-  (2, 34),
+  (2, 26),
   (2, 35),
-  (2, 38),
+  (2, 36),
+  (2, 39),
   (3, 18),
   (3, 21),
   (3, 22),
   (3, 23),
   (3, 24),
   (3, 25),
-  (3, 38),
+  (3, 39),
   (4, 18),
   (4, 23),
   (4, 24),
-  (4, 38),
+  (4, 39),
   (5, 1),
   (5, 2),
   (5, 6),
@@ -196,9 +199,9 @@ INSERT INTO rol_permiso (rol_id, permiso_id) VALUES
   (5, 14),
   (5, 18),
   (5, 25),
-  (5, 26),
-  (5, 34),
-  (5, 38);
+  (5, 27),
+  (5, 35),
+  (5, 39);
 
 -- ---------------------------------------------------------------------------
 -- Negocios, usuarios, almacenes, categorías y proveedores
@@ -233,22 +236,22 @@ INSERT INTO negocio (id, nit, nombre_comercial, razon_social, tipo_negocio_id, d
 -- ---------------------------------------------------------------------------
 INSERT INTO usuario (id, nombre, apellidos, correo, telefono, hash_contrasena,
                       intentos_fallidos, bloqueado_hasta, estado, ultimo_acceso) VALUES
-  (1, 'Carlos', 'Pérez', 'admin@elprogreso.co', '300 000 00000', '$2b$12$myDCFoovQv6R39UtZzIFWuM2fWuE9JMO2Fnqz3hR0HWBMOEQsSFJ.', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (2, 'Marta', 'Rojas', 'encargado@elprogreso.co', '300 000 00001', '$2b$12$vwZIHreEe5iCVwSBLNiPuOg6r2zBBU.DYzJBWxI8iE/9Mvw3gXij6', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (3, 'Pedro', 'Ruiz', 'operador@elprogreso.co', '300 000 00002', '$2b$12$T1cg8IYwpaiOqnFAZA3pReSLwBnBDXrortlZrPSuSBVWcKlhlerA6', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (4, 'Juan', 'Díaz', 'vendedor@elprogreso.co', '300 000 00003', '$2b$12$w6IegS0vXMPCB6eaHUhhEOSm.OaDyf4E1jmSFSG.NLvQ8na6aGGjq', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (5, 'Ana', 'Salcedo', 'auditor@elprogreso.co', '300 000 00004', '$2b$12$FWirNtod275Wl83b.p3BWe3dT..ltB01pDJ9UwPCPO9Pkrfa45AU6', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (6, 'Carlos', 'Pérez', 'admin@lanaturaleza.co', '300 000 00005', '$2b$12$7U9Jk.cNnmxsmdHigkYUyuohLJLhRSvYnR7hms7tFGKJvX7DRqg4q', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (7, 'Marta', 'Rojas', 'encargado@lanaturaleza.co', '300 000 00006', '$2b$12$lSRqw2dqhYUYkm4qFbGhfu6fxDCrvQktJMSn9qH.6f.VOOc1AMZWu', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (8, 'Pedro', 'Ruiz', 'operador@lanaturaleza.co', '300 000 00007', '$2b$12$vuFO.c7hw1JMHokwOIJyKOVd0kUdQCNvZppEf8KoFaurhjToyqTb.', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (9, 'Juan', 'Díaz', 'vendedor@lanaturaleza.co', '300 000 00008', '$2b$12$ZD05LwnfFZbkUM34Gl6wFu3dIRwjvRIQLx9hde9/Dze.V1ejplpVa', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (10, 'Ana', 'Salcedo', 'auditor@lanaturaleza.co', '300 000 00009', '$2b$12$lj.Fkg2EEvnWUorHSoG/5.pKJjDuRqPO9H0t4a6mRgXpHhnvn.ozS', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (11, 'Carlos', 'Pérez', 'admin@vidaanimal.co', '300 000 00010', '$2b$12$Kv0SpP.wj2x04Q8ub.evPOTkrUH/wjEjsSnXYGoEzJ4o5V/0vZHK6', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (12, 'Marta', 'Rojas', 'encargado@vidaanimal.co', '300 000 00011', '$2b$12$lc3u38rxkIsWNEVv7Ib/quUpoH894T4V.TRy.QiYcwG1S6KAwcy6i', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (13, 'Pedro', 'Ruiz', 'operador@vidaanimal.co', '300 000 00012', '$2b$12$H4T/EVJ0HwzXdYNW40rrUOaTheLssXSehgFE2o3Q5N8tIXSGEqJ7.', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (14, 'Juan', 'Díaz', 'vendedor@vidaanimal.co', '300 000 00013', '$2b$12$sAdivrkqd6wJsLFNXHICnen3OnDKlDshhsVX6mV/8B3qgg.xX37Ni', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (15, 'Ana', 'Salcedo', 'auditor@vidaanimal.co', '300 000 00014', '$2b$12$7c9ehGFYw/OQZSE5JBI3GuF9H5Xzx0NpEaeoDlsXm4LsZq.n5LbnG', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
-  (16, 'Andrés', 'Molina', 'andres@multinegocio.co', '300 000 00015', '$2b$12$aAptNeHOvi6HyC/RLOe4rOz94Tn/EbK/lglCzvqwRptTgYVvz3M4a', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00');
+  (1, 'Carlos', 'Pérez', 'admin@elprogreso.co', '300 000 00000', '$2b$12$aab0AwBLtAt3yODn8YbsQecOLmVRJIPaOfxfQUJuOlbwdJuiPprhu', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (2, 'Marta', 'Rojas', 'encargado@elprogreso.co', '300 000 00001', '$2b$12$KTowzq5QQ/kd/IXz00aeb.1E8QmNeCukF3UFo/2AQXggv80KTF37a', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (3, 'Pedro', 'Ruiz', 'operador@elprogreso.co', '300 000 00002', '$2b$12$qCg1w7244v.5AyvKuQABo.La5a3wNusnNlar7IvRx7So1JRV5.eu2', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (4, 'Juan', 'Díaz', 'vendedor@elprogreso.co', '300 000 00003', '$2b$12$i0yqLC80RB3FnLLhx/52G.Bnoj9QmPuG7DEmX9.oQ83ktgE.1L8Wm', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (5, 'Ana', 'Salcedo', 'auditor@elprogreso.co', '300 000 00004', '$2b$12$n0C7fRfseWTxaCmtILgnzuBHqTTf/stL0GpUv48yut/7Kbw.FqngS', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (6, 'Carlos', 'Pérez', 'admin@lanaturaleza.co', '300 000 00005', '$2b$12$XsK9qZwYNNpXdts5u/tqQ.kZbu5T8M5rmIVOnHzaLu.Ho1yx5F/qq', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (7, 'Marta', 'Rojas', 'encargado@lanaturaleza.co', '300 000 00006', '$2b$12$ySTmmZAMuJiFiJbnpWl1DOYfKHE4VYk6FtUMPlIbJRUdS7eJuiWZm', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (8, 'Pedro', 'Ruiz', 'operador@lanaturaleza.co', '300 000 00007', '$2b$12$Zc6KWMtOUSJ8IQz9H3wNh.fHzblT28M.gVMHrQ/95kWmWX4Qe/cjS', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (9, 'Juan', 'Díaz', 'vendedor@lanaturaleza.co', '300 000 00008', '$2b$12$b3VwntyWwkEg5cZ8RLGIbOW7ey1S8h7qHjjgembmal/69ZE3s4pvG', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (10, 'Ana', 'Salcedo', 'auditor@lanaturaleza.co', '300 000 00009', '$2b$12$Nc74EBO8NftDZaE7d.w28uOL7TQZT4u3d5yxpczkNp3cz2yVhfWg6', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (11, 'Carlos', 'Pérez', 'admin@vidaanimal.co', '300 000 00010', '$2b$12$LvqNoViWmv60qBxzDcyIdupF8XC75m7AOgONnuVgRajvAbcWFkDxC', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (12, 'Marta', 'Rojas', 'encargado@vidaanimal.co', '300 000 00011', '$2b$12$hUPXEBqYslwkOyLjDzoAOeVTnJc6EsAZiaUeFpCg22kiGpGolgo5G', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (13, 'Pedro', 'Ruiz', 'operador@vidaanimal.co', '300 000 00012', '$2b$12$gbf.X6ejIkWsMx9JQKkAMeyEiqYx03b1dteNsgkk2WTIKS5Mr/D1y', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (14, 'Juan', 'Díaz', 'vendedor@vidaanimal.co', '300 000 00013', '$2b$12$3ni6nyIwjaaMp9oBcv1eeeZW77T6f4eXmp5/qvpaAtKZQdwbE68Na', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (15, 'Ana', 'Salcedo', 'auditor@vidaanimal.co', '300 000 00014', '$2b$12$cABEx2YKUBiwMr84Tnh1De/WYNxYJ.5.VrJdiIRhrsYE3nm74Y5va', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (16, 'Andrés', 'Molina', 'andres@multinegocio.co', '300 000 00015', '$2b$12$ikTeSr.HSBqn6b8ARsyVC.eJRWDhXqRqpzr.aKRdB1MLUqUNRwbBS', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00');
 
 -- ---------------------------------------------------------------------------
 -- Usuarios por negocio y rol (RN-04)
@@ -3054,6 +3057,11 @@ INSERT INTO movimiento (id, negocio_id, numero, tipo, estado, fecha, proveedor_i
   (2210, 1, 'MOV-0774', 'AJUSTE', 'COMPLETADO', '2026-11-10', NULL, 2, 'Ajuste de arranque (paridad con el prototipo del Taller 9)', 0.00, '2026-11-10 08:30:00'),
   (2211, 1, 'MOV-0775', 'AJUSTE', 'COMPLETADO', '2026-11-10', NULL, 2, 'Ajuste de arranque (paridad con el prototipo del Taller 9)', 0.00, '2026-11-10 08:30:00'),
   (2212, 1, 'MOV-0776', 'AJUSTE', 'COMPLETADO', '2026-11-10', NULL, 2, 'Ajuste de arranque (paridad con el prototipo del Taller 9)', 0.00, '2026-11-10 08:30:00');
+UPDATE negocio SET consecutivo_movimiento = CASE id
+    WHEN 1 THEN 776
+    WHEN 2 THEN 747
+    WHEN 3 THEN 689
+    ELSE consecutivo_movimiento END;
 INSERT INTO movimiento_detalle (movimiento_id, negocio_id, producto_id, almacen_id,
                                 cantidad, costo_unitario, cantidad_anterior, signo) VALUES
   (1, 1, 1, 1, 120, 1800, NULL, 1),
@@ -6159,7 +6167,7 @@ INSERT INTO bitacora_actividad (negocio_id, usuario_id, usuario_email, accion, e
 -- RESUMEN DEL CONJUNTO DE PRUEBA
 --   negocios: 3
 --   usuarios: 16
---   roles predeterminados: 5  ·  permisos: 39
+--   roles predeterminados: 5  ·  permisos: 40
 --   productos: 500
 --   proveedores: 18  ·  categorías: 14  ·  almacenes: 9
 --   movimientos: 2212   detalle: 2212   existencias: 709

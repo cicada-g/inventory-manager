@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
+import { EntityManager, Repository } from 'typeorm';
 import { BitacoraActividadEntity } from '../../database/entities/bitacora_actividad.entity';
 
 export interface RegistroAuditoria {
@@ -20,6 +20,9 @@ export interface RegistroAuditoria {
 /**
  * Bitacora de auditoria (RF-55, RNF-19, AD-12).
  * Solo se inserta: la tabla no tiene Actualizar ni Borrar en la aplicacion.
+ *
+ * Si se entrega un manager, la escritura ocurre dentro de esa transaccion: el
+ * registro y el movimiento se confirman juntos o se revierten juntos.
  */
 @Injectable()
 export class AuditService {
@@ -28,8 +31,8 @@ export class AuditService {
     private readonly repo: Repository<BitacoraActividadEntity>,
   ) {}
 
-  async registrar(registro: RegistroAuditoria): Promise<void> {
-    await this.repo.insert({
+  async registrar(registro: RegistroAuditoria, manager?: EntityManager): Promise<void> {
+    const datos = {
       negocioId: registro.negocioId,
       usuarioId: registro.usuarioId,
       usuarioEmail: registro.usuarioEmail,
@@ -41,6 +44,13 @@ export class AuditService {
       datosDespues: registro.datosDespues ?? null,
       ip: registro.ip ?? null,
       userAgent: registro.userAgent ?? null,
-    });
+    };
+
+    if (manager) {
+      await manager.getRepository(BitacoraActividadEntity).insert(datos);
+      return;
+    }
+
+    await this.repo.insert(datos);
   }
 }
