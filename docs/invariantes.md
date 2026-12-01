@@ -92,3 +92,5 @@ en el verificador.
 | E-06 | Sin `connectorPackage: 'mysql2'` | La conexión a la base fallaba en el entorno de pruebas |
 | E-07 | `tsconfig` compilaba `test/` y dejaba el artefacto en `dist/src/` | El `start:prod` no encontraba el archivo y el caché de TypeORMMintiía emitir |
 | E-08 | `ultimo_acceso` se guardaba como fecha sin hora | `DATETIME` truncado a medianoche |
+| E-09 | `ConfigService` devolvia cadenas y `bcrypt.hash` recibia `'10'` en vez de `10` | **La recuperacion de contrasena fallaba con 500 en produccion** |
+

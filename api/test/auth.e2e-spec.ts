@@ -11,6 +11,7 @@ import { validationExceptionFactory } from '../src/common/validation/exception-f
 import { UsuarioEntity } from '../src/database/entities/usuario.entity';
 import { BitacoraActividadEntity } from '../src/database/entities/bitacora_actividad.entity';
 import { UsuarioNegocioEntity } from '../src/database/entities/usuario_negocio.entity';
+import { MailService } from '../src/modules/auth/mail.service';
 
 const CLAVE = 'Inventario2026*';
 
@@ -20,9 +21,18 @@ describe('Fase 2 · autenticacion, sesiones, permisos y aislamiento', () => {
   let usuarios: Repository<UsuarioEntity>;
   let vinculos: Repository<UsuarioNegocioEntity>;
   let bitacora: Repository<BitacoraActividadEntity>;
+  let enlacesEnviados: string[] = [];
 
   beforeAll(async () => {
-    const modulo = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    const modulo = await Test
+      .createTestingModule({ imports: [AppModule] })
+      .overrideProvider(MailService)
+      .useValue({
+        enviarRecuperacion: async (destino: string, enlace: string) => {
+          enlacesEnviados.push(destino + '|' + enlace);
+        },
+      })
+      .compile();
 
     app = modulo.createNestApplication();
     app.use(cookieParser());
@@ -347,6 +357,69 @@ describe('Fase 2 · autenticacion, sesiones, permisos y aislamiento', () => {
         .expect(200);
 
       expect(existente.body.mensaje).toBe(inexistente.body.mensaje);
+    });
+
+    it('cambia la contrasena con el enlace y cierra las sesiones abiertas (RN-14)', async () => {
+      enlacesEnviados = [];
+
+      await request(servidor)
+        .post('/api/v1/auth/recuperar')
+        .send({ correo: 'encargado@elprogreso.co' })
+        .expect(200);
+
+      expect(enlacesEnviados.length).toBe(1);
+      const enlace = enlacesEnviados[0].split('|')[1];
+      const token = enlace.split('token=')[1];
+
+      // el enlace se puede usar una sola vez
+      const primerUso = await request(servidor)
+        .post('/api/v1/auth/restablecer')
+        .send({ token, nuevaContrasena: 'ContrasenaNueva2026' })
+        .expect(200);
+      expect(primerUso.body.mensaje).toContain('actualizo');
+
+      const segundoUso = await request(servidor)
+        .post('/api/v1/auth/restablecer')
+        .send({ token, nuevaContrasena: 'OtraContrasena2026' });
+      expect(segundoUso.status).toBe(400);
+
+      // la nueva contrasena sirve para entrar
+      await request(servidor)
+        .post('/api/v1/auth/login')
+        .send({ correo: 'encargado@elprogreso.co', contrasena: 'ContrasenaNueva2026' })
+        .expect(200);
+
+      // y la anterior ya no
+      const conAntigua = await request(servidor)
+        .post('/api/v1/auth/login')
+        .send({ correo: 'encargado@elprogreso.co', contrasena: CLAVE });
+      expect(conAntigua.status).toBe(401);
+
+      // se restituye la contrasena original
+      await usuarios
+        .createQueryBuilder()
+        .update()
+        .set({ hashContrasena: await bcrypt.hash(CLAVE, Number(process.env.BCRYPT_COST ?? 10)) })
+        .where('correo = :correo', { correo: 'encargado@elprogreso.co' })
+        .execute();
+    });
+
+    it('no permite elegir la misma contrasena (RN-14)', async () => {
+      enlacesEnviados = [];
+
+      await request(servidor)
+        .post('/api/v1/auth/recuperar')
+        .send({ correo: 'operador@elprogreso.co' })
+        .expect(200);
+
+      const token = enlacesEnviados[0].split('|')[1].split('token=')[1];
+
+      const respuesta = await request(servidor)
+        .post('/api/v1/auth/restablecer')
+        .send({ token, nuevaContrasena: CLAVE });
+
+      expect(respuesta.status).toBe(422);
+      expect(respuesta.body.codigo).toBe('REGLA_NEGOCIO');
     });
 
     it('rechaza un token invalido', async () => {
