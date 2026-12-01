@@ -1,0 +1,20 @@
+/**
+ * Codigos de error de la API (SDD 4.5).
+ * Son estables: la interfaz web decide que mostrar a partir del codigo, no del
+ * mensaje, para que el texto pueda cambiar sin romper la aplicacion.
+ */
+export enum CodigoError {
+  VALIDACION = 'VALIDACION',
+  CREDENCIALES_INVALIDAS = 'CREDENCIALES_INVALIDAS',
+  SESION_INVALIDA = 'SESION_INVALIDA',
+  SESION_EXPIRADA = 'SESION_EXPIRADA',
+  SIN_PERMISOS = 'SIN_PERMISOS',
+  CUENTA_INACTIVA = 'CUENTA_INACTIVA',
+  SIN_NEGOCIO_ACTIVO = 'SIN_NEGOCIO_ACTIVO',
+  NO_ENCONTRADO = 'NO_ENCONTRADO',
+  CONFLICTO = 'CONFLICTO',
+  REGLA_NEGOCIO = 'REGLA_NEGOCIO',
+  CUENTA_BLOQUEADA = 'CUENTA_BLOQUEADA',
+  DEMASIADAS_SOLICITUDES = 'DEMASIADAS_SOLICITUDES',
+  ERROR_INTERNO = 'ERROR_INTERNO',
+}

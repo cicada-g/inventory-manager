@@ -32,3 +32,7 @@ yarn-error.log*
 # Bases de datos locales
 *.sql.gz
 dumps/
+
+# TypeScript
+*.tsbuildinfo
+api/dist/

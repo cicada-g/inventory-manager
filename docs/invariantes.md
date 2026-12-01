@@ -1,0 +1,94 @@
+# Invariantes del sistema · contrato entre la base de datos y la capa de servicio
+
+**Inventory Manager** · TdeA · Ingeniería de Software II · 21/11/2026
+
+Este documento recoge lo que la revisión de cimientos encontró y que la base de
+datos **no puede garantizar sola**. Son reglas que la capa de servicio (y en
+particular la capa de repositorios) debe cumplir, y que `db/scripts/verificar_datos.sql`
+comprueba sobre los datos.
+
+---
+
+## 1. Por qué existen estos invariantes
+
+Una llave foránea garantiza que **un id existe**. No garantiza que el registro al
+que apunta pertenezca al **mismo negocio** que la operación. Con 21 tablas y
+decenas de referencias cruzadas, esa diferencia es exactamente donde se cuela una
+fuga de datos entre empresas (RNF-15).
+
+Por eso el aislamiento se defiende en tres capas:
+
+| Capa | Qué garantiza | Dónde está |
+| --- | --- | --- |
+| Esquema | Las unicidades y los `CHECK` que el motor puede expresar | `db/inventory_manager_schema.sql` |
+| Datos | Que los datos cargados no violan ninguna regla | `db/scripts/verificar_datos.sql` |
+| Servicio | Que **ninguna operación** puede crear un dato que viole una regla | `api/src/` |
+
+---
+
+## 2. Invariantes que el DDL no puede expresar
+
+Por qué no están como `CHECK`: MySQL no permite `IS NOT NULL` sobre una columna
+dentro de un `CHECK`, ni funciones no deterministas como `CURRENT_DATE`. Declarar
+una restricción que el motor rechaza es peor que no declararla, porque se pierde
+el tiempo de todos en descubrirlo tarde. Se validan en el servicio y se comprueban
+en el verificador.
+
+| # | Invariante | Requisito | Cómo lo garantiza el servicio | Verificador |
+| --- | --- | --- | --- | --- |
+| I-01 | Una `ENTRADA` siempre tiene proveedor; una `SALIDA` o un `AJUSTE` nunca | RF-33 | El servicio de movimientos exige `proveedorId` según el tipo | Check 20 |
+| I-02 | Ninguna fecha de movimiento es futura | RN-13 | El DTO valida `fecha <= hoy` | Check 23 |
+| I-03 | Un `AJUSTE` guarda la existencia previa | RD-07 | El servicio lee y escribe `cantidad_anterior` | Check 22 |
+| I-04 | El rol del usuario es del mismo negocio o predeterminado | RN-04 | `PermissionsService` filtra en el `WHERE` | Check 16 |
+| I-05 | El almacén del detalle es del mismo negocio que el producto | RNF-15 | El servicio valida `almacen.negocio_id` | Check 17 |
+| I-06 | El proveedor del movimiento es del mismo negocio | RNF-15 | El servicio valida `proveedor.negocio_id` | Check 18 |
+| I-07 | El responsable del movimiento pertenece al negocio | RN-03 | El servicio valida la vinculación | Check 19 |
+| I-08 | El responsable del almacén pertenece al negocio | RN-03 | El servicio valida la vinculación | Check 19 |
+| I-09 | Un rol predeterminado no pertenece a ningún negocio | RF-43 | El servicio crea roles con `negocio_id` explícito | Check 20 |
+
+---
+
+## 3. Invariantes que el DDL sí expresa
+
+| Regla | Mecanismo |
+| --- | --- |
+| Existencias nunca negativas (RN-07, RNF-16) | `CHECK (cantidad_actual >= 0)` |
+| Cantidad de movimiento mayor que cero (RD-07) | `CHECK (cantidad > 0)` |
+| Precio de venta ≥ precio de compra (RD-05) | `CHECK (precio_venta >= precio_compra)` |
+| Stock máximo ≥ stock mínimo (RD-05) | `CHECK (stock_maximo >= stock_minimo)` |
+| SKU único por negocio (RD-09) | `UNIQUE (negocio_id, sku)` |
+| NIT único en todo el sistema (RD-09) | `UNIQUE (nit)` |
+| Un usuario, un rol por negocio (RD-04) | `UNIQUE (usuario_id, negocio_id)` |
+| Número de movimiento único por negocio (RD-07) | `UNIQUE (negocio_id, numero)` |
+| El token de sesión nunca se guarda en claro | `PRIMARY KEY (token_hash)` = SHA-256 |
+| Los registros no se borran (RD-08) | `ON DELETE RESTRICT` en todas las llaves |
+
+---
+
+## 4. Decisiones de diseño que salieron de la revisión
+
+| Decisión | Por qué |
+| --- | --- |
+| `movimiento_detalle.signo` (+1 / −1) con `cantidad` siempre positiva | Un aumento y una disminución quedaban indistinguibles con `cantidad` negativa; el `CHECK (cantidad > 0)` lo prohibía |
+| `movimiento_detalle.almacen_id` + `almacen_destino_id` (solo traslados) | El modelo con origen/destino separables no era portable: `CHECK` con `IS NOT NULL` no existe en MySQL |
+| El consecutive no lo genera el modelo, lo genera el servicio con `UPDATE ... SET consecutivo = LAST_INSERT_ID(consecutivo + 1)` dentro de la transacción | Evita números repetidos y huecos bajo concurrencia (RF-35, RN-07) |
+| La expiración de sesión es deslizante | RNF-13 dice «30 minutos **de inactividad**», no «30 minutos desde el inicio» |
+| La cookie lleva el token y la base guarda su SHA-256 | Si alguien lee la base, no puede suplantar a nadie |
+| `@AllowNoBusiness()` es opt-in, no opt-out | Cierre por defecto: un endpoint sin negocio activo se rechaza salvo que lo diga explícitamente |
+| Los guards globales dependen de servicios, no de repositorios | Los repositorios viven en el scope de su módulo y no se pueden inyectar en un guard global |
+| `connectorPackage: 'mysql2'` explícito en TypeORM | TypeORM carga `mysql` por defecto y solo cae a `mysql2` si la carga falla; en Jest la carga de un módulo ausente devuelve basura en vez de fallar |
+
+---
+
+## 5. Errores encontrados y corregidos en la revisión
+
+| # | Error | Consecuencia si no se corrige |
+| --- | --- | --- |
+| E-01 | La bitácora referenciaba el movimiento `1` en los tres negocios | Referencia cruzada entre negocios en la tabla de auditoría (RNF-15) |
+| E-02 | `schema.sql` y `seed.sql` tenían fija la base `inventory_manager` | Imposible cargar el mismo esquema en la base de pruebas |
+| E-03 | El decorador de permisos generaba `['CONFIGURACION', 'EDITAR']` en vez de `'CONFIGURACION:EDITAR'` | Todos los endpoints con permiso devolvían 403 al administrador |
+| E-04 | `RateLimitService` con parámetros primitivos en el constructor | La API no arrancaba: error de inyección de dependencias |
+| E-05 | El guard global inyectaba repositorios | La API no arrancaba: los repositorios no están en el scope del módulo raíz |
+| E-06 | Sin `connectorPackage: 'mysql2'` | La conexión a la base fallaba en el entorno de pruebas |
+| E-07 | `tsconfig` compilaba `test/` y dejaba el artefacto en `dist/src/` | El `start:prod` no encontraba el archivo y el caché de TypeORMMintiía emitir |
+| E-08 | `ultimo_acceso` se guardaba como fecha sin hora | `DATETIME` truncado a medianoche |

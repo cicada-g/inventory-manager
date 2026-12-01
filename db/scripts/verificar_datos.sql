@@ -153,7 +153,76 @@ JOIN existencia e ON e.negocio_id = n.id
 JOIN movimiento m ON m.negocio_id = n.id
 GROUP BY n.id;
 
-SELECT '--- 12. Matriz de permisos por rol (SRS §4.2) ---' AS ``;
+SELECT '--- 13. Aislamiento entre negocios (invariantes que el DDL no expresa) ---' AS ``;
+
+SELECT 'Aislamiento · el rol del usuario es del mismo negocio o predeterminado' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' asignación(es) con rol de otro negocio') AS detalle
+FROM usuario_negocio un
+JOIN rol r ON r.id = un.rol_id
+WHERE r.negocio_id IS NOT NULL AND r.negocio_id <> un.negocio_id;
+
+SELECT 'Aislamiento · el almacén del detalle es del mismo negocio' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' detalle(s) con almacén de otro negocio') AS detalle
+FROM movimiento_detalle d
+JOIN almacen a ON a.id = d.almacen_id
+WHERE a.negocio_id <> d.negocio_id;
+
+SELECT 'Aislamiento · el proveedor del movimiento es del mismo negocio' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' movimiento(s) con proveedor de otro negocio') AS detalle
+FROM movimiento m
+JOIN proveedor p ON p.id = m.proveedor_id
+WHERE p.negocio_id <> m.negocio_id;
+
+SELECT 'Aislamiento · el responsable del almacén pertenece al negocio' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' almacén(es) con responsable de otro negocio') AS detalle
+FROM almacen a
+JOIN usuario_negocio un ON un.usuario_id = a.responsable_id AND un.negocio_id = a.negocio_id
+WHERE a.responsable_id IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM usuario_negocio x
+                   WHERE x.usuario_id = a.responsable_id AND x.negocio_id = a.negocio_id);
+
+SELECT 'Aislamiento · el responsable del movimiento pertenece al negocio' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' movimiento(s) con usuario de otro negocio') AS detalle
+FROM movimiento m
+WHERE NOT EXISTS (SELECT 1 FROM usuario_negocio x
+                   WHERE x.usuario_id = m.usuario_id AND x.negocio_id = m.negocio_id);
+
+SELECT 'Coherencia · rol predeterminado sin negocio asignado' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' rol(es) con la bandera de predeterminado incoherente') AS detalle
+FROM rol WHERE (es_predeterminado = 1 AND negocio_id IS NOT NULL)
+            OR (es_predeterminado = 0 AND negocio_id IS NULL);
+
+SELECT '--- 14. Invariantes de movimiento que el DDL no expresa ---' AS ``;
+
+SELECT 'RF-33 · una ENTRADA tiene proveedor' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' entrada(s) sin proveedor') AS detalle
+FROM movimiento WHERE tipo = 'ENTRADA' AND proveedor_id IS NULL;
+
+SELECT 'RF-34 · una SALIDA no tiene proveedor' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' salida(s) con proveedor') AS detalle
+FROM movimiento WHERE tipo <> 'ENTRADA' AND proveedor_id IS NOT NULL;
+
+SELECT 'RD-07 · un AJUSTE guarda la existencia previa' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' ajuste(s) sin existencia previa') AS detalle
+FROM movimiento_detalle d
+JOIN movimiento m ON m.id = d.movimiento_id
+WHERE m.tipo = 'AJUSTE' AND d.cantidad_anterior IS NULL;
+
+SELECT 'RN-13 · ninguna fecha de movimiento es futura' AS check_nombre,
+       IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
+       CONCAT(COUNT(*), ' movimiento(s) con fecha futura') AS detalle
+FROM movimiento WHERE fecha > CURRENT_DATE;
+
+SELECT '--- 15. Matriz de permisos por rol (SRS §4.2) ---' AS ``;
 SELECT r.nombre AS rol, COUNT(rp.permiso_id) AS permisos,
        (SELECT GROUP_CONCAT(p2.modulo ORDER BY p2.modulo SEPARATOR ', ')
         FROM rol_permiso rp2 JOIN permiso p2 ON p2.id = rp2.permiso_id

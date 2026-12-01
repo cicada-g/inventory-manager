@@ -381,7 +381,7 @@ w(f"-- Contraseña de todos los usuarios: {PASSWORD}")
 w("-- IMPORTANTE: datos completamente ficticios (protección de datos, Ley 1581 de 2012)")
 w("-- =============================================================================")
 w("")
-w("USE inventory_manager;")
+w("-- La base de datos debe estar seleccionada antes de cargar este archivo.")
 w("")
 w("SET NAMES utf8mb4;")
 w("SET time_zone = '-05:00';")
@@ -600,7 +600,7 @@ w("                      intentos_fallidos, bloqueado_hasta, estado, ultimo_acce
 vals = []
 for i, (_uid, n, ap, correo) in enumerate(usuarios):
     vals.append(f"  ({_uid}, {q(n)}, {q(ap)}, {q(correo)}, {q('300 000 000' + str(i).zfill(2))}, "
-                f"{q(pw_hashes[correo])}, 0, NULL, 'ACTIVO', {q(date(2026, 11, 20))})")
+                f"{q(pw_hashes[correo])}, 0, NULL, 'ACTIVO', {q('2026-11-20 08:15:00')})")
 w(",\n".join(vals) + ";")
 
 bloque("Usuarios por negocio y rol (RN-04)")
@@ -806,13 +806,17 @@ w(",\n".join(f"  ({i}, {n}, {q(t)}, {p}, {q(a)}, {q(m)}, {q(str(f) + ' 09:00:00'
 # --- bitácora ---
 bloque("Bitácora de auditoría (RF-55, RNF-19)")
 bits = []
+# el movimiento que se cita en la bitácora debe ser del MISMO negocio (RNF-15)
+primer_movimiento = {}
+for mid, nid, *_rest in mov_rows:
+    primer_movimiento.setdefault(nid, mid)
 for neg in NEGOCIOS:
     n = neg["id"]
     usr = neg["_usuarios"][0][0]
     bits.append((n, usr, "CREAR", "NEGOCIO", n, "Alta del negocio y sus catálogos", date(2026, 1, 10)))
     for pid in neg["_prod"][:3]:
         bits.append((n, usr, "CREAR", "PRODUCTO", pid, "Registro de producto", date(2026, 1, 10)))
-    bits.append((n, neg["_usuarios"][1][0], "MOVIMIENTO", "MOVIMIENTO", 1,
+    bits.append((n, neg["_usuarios"][1][0], "MOVIMIENTO", "MOVIMIENTO", primer_movimiento[n],
                  "Registro de entrada de mercancía", date(2026, 11, 2)))
 w("INSERT INTO bitacora_actividad (negocio_id, usuario_id, usuario_email, accion, entidad, entidad_id,")
 w("                               descripcion, creada_en) VALUES")

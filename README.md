@@ -40,25 +40,27 @@ inventory-manager/
 ## Arranque rápido
 
 ```bash
-# 1. Base de datos con el esquema y los datos de prueba
-docker compose up -d db
-mysql -u root -p < db/inventory_manager_schema.sql
-mysql -u root -p < db/seed.sql
+# 1. Base de datos: usuario, esquema y datos de prueba
+sh db/scripts/preparar_base_pruebas.sh
 
-# 2. Verificar la integridad de los datos
-mysql -u root -p --default-character-set=utf8mb4 -D inventory_manager < db/scripts/verificar_datos.sql
+# 2. API
+cd api && npm install && npm run start:dev
 
-# 3. API y aplicación web
-docker compose up -d
+# 3. Aplicación web
+cd web && npm install && npm run dev
 ```
 
-Sin Docker, con MySQL local:
+El script `db/scripts/preparar_base_pruebas.sh` es idempotente: crea el usuario
+`inventory_app`, la base `inventory_manager_test`, carga el esquema de 21 tablas y
+la semilla, y ejecuta las 25 verificaciones de integridad.
+
+Para cargar solo la base de desarrollo:
 
 ```bash
-mysql -u root -p < db/inventory_manager_schema.sql
-mysql -u root -p < db/seed.sql
-cd api && npm install && npm run start:dev
-cd web  && npm install && npm run dev
+mysql -u root -p -e "CREATE DATABASE inventory_manager CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p inventory_manager < db/inventory_manager_schema.sql
+mysql -u root -p inventory_manager < db/seed.sql
+mysql -u root -p --default-character-set=utf8mb4 inventory_manager < db/scripts/verificar_datos.sql
 ```
 
 Variables de entorno: copia `.env.example` a `.env` y ajústalo. **`.env` nunca se versiona.**
@@ -82,6 +84,56 @@ Contraseña de todos: `Inventario2026*`
 
 Todos los datos son **ficticios** (protección de datos personales, Ley 1581 de 2012).
 
+## API
+
+Base `/api/v1`, JSON UTF-8, fechas `AAAA-MM-DD`. La cookie de sesión es `HttpOnly`;
+el negocio activo viaja en la sesión, nunca en la URL (RN-03).
+
+| Método | Ruta | Qué hace | Permiso |
+| --- | --- | --- | --- |
+| `POST` | `/auth/login` | Inicia sesión y fija la cookie | público |
+| `POST` | `/auth/logout` | Cierra la sesión | sesión |
+| `GET` | `/auth/me` | Perfil, rol y negocio activo | sesión |
+| `GET` | `/auth/negocios` | Negocios del usuario con su tipo y rol | sesión |
+| `POST` | `/auth/negocio-activo` | Cambia de negocio sin cerrar sesión | sesión |
+| `POST` | `/auth/recuperar` | Solicita el enlace de recuperación | público |
+| `POST` | `/auth/restablecer` | Restablece la contraseña con el token | público |
+| `GET` | `/negocio` | Datos del negocio activo | sesión |
+| `PUT` | `/negocio` | Edita los datos del negocio | `CONFIGURACION:EDITAR` |
+| `GET` | `/health` | Estado del servicio y de la base de datos | público |
+
+Documentación interactiva: `http://localhost:3000/api/docs`.
+
+### Errores
+
+Todas las respuestas de error usan el mismo formato (`SDD §4.3`):
+
+```json
+{ "codigo": "SIN_PERMISOS", "mensaje": "...", "campos": [{ "campo": "...", "detalle": "..." }] }
+```
+
+| HTTP | Código | Cuándo |
+| --- | --- | --- |
+| 400 | `VALIDACION` | Formato inválido en un campo |
+| 401 | `CREDENCIALES_INVALIDAS` · `SESION_INVALIDA` · `SESION_EXPIRADA` | Credenciales o sesión |
+| 403 | `SIN_PERMISOS` · `CUENTA_INACTIVA` · `SIN_NEGOCIO_ACTIVO` | Permisos o cuenta |
+| 404 | `NO_ENCONTRADO` | No existe **o pertenece a otro negocio** |
+| 409 | `CONFLICTO` | SKU duplicado, referencia en uso |
+| 422 | `REGLA_NEGOCIO` | Regla de negocio incumplida |
+| 423 | `CUENTA_BLOQUEADA` | 5 intentos fallidos (RNF-13) |
+| 429 | `DEMASIADAS_SOLICITUDES` | Límite por IP en login y recuperación |
+
+### Pruebas
+
+```bash
+sh db/scripts/preparar_base_pruebas.sh   # base de pruebas + verificación
+cd api && npm run test:e2e                 # 19 pruebas de extremo a extremo
+```
+
+Las pruebas corren contra MySQL real, no contra simuladores: login, bloqueo de
+cuenta, expiración de sesión, permisos verificados en el servidor, bitácora y
+aislamiento entre negocios.
+
 ## Documentación
 
 | Documento | Para qué |
@@ -98,11 +150,12 @@ Todos los datos son **ficticios** (protección de datos personales, Ley 1581 de 
 | Componente | Estado |
 | --- | --- |
 | Prototipo de interfaces (41 pantallas) | Hecho — 0 enlaces rotos |
-| Modelo de datos | **Hecho** — 21 tablas, validado, 15/15 verificaciones de integridad en OK |
+| Modelo de datos | **Hecho** — 21 tablas, validado, 25/25 verificaciones de integridad en OK |
 | Datos de prueba | **Hecho** — 3 negocios, 6 meses de historial verificado |
-| API REST | Pendiente |
+| API REST | **Fase 2 hecha** — autenticación, sesiones, permisos, bitácora y aislamiento |
+| Módulos de catálogo y movimientos | Pendiente (Fase 3) |
 | Aplicación web React | Pendiente |
-| Pruebas | Pendiente |
+| Pruebas | **19/19 de extremo a extremo en verde** contra MySQL real |
 | Despliegue y manuales | Pendiente |
 
 ## Alcance de la entrega

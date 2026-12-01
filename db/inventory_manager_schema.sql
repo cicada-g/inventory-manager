@@ -17,11 +17,13 @@ SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 SET time_zone = '-05:00';
 
-CREATE DATABASE IF NOT EXISTS inventory_manager
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE inventory_manager;
+-- La base de datos debe existir y estar SELECCIONADA antes de ejecutar este
+-- script. Asi el mismo esquema sirve para el entorno de desarrollo, para el de
+-- pruebas y para cualquier otro, sin tocar el archivo:
+--
+--   mysql -u root -p -e "CREATE DATABASE inventory_manager CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+--   mysql -u root -p inventory_manager < db/inventory_manager_schema.sql
+--   mysql -u root -p inventory_manager_test < db/inventory_manager_schema.sql
 
 -- =============================================================================
 -- 4 CATÁLOGOS
@@ -355,6 +357,12 @@ CREATE TABLE movimiento (
     ON DELETE RESTRICT ON UPDATE CASCADE,
   CONSTRAINT fk_movimiento_anulado FOREIGN KEY (movimiento_anulado_id) REFERENCES movimiento (id)
     ON DELETE RESTRICT ON UPDATE CASCADE
+  -- INVARIANTES QUE EL DDL NO PUEDE EXPRESAR (se validan en la capa de servicio
+  -- y en db/scripts/verificar_datos.sql):
+  --   · una ENTRADA siempre tiene proveedor (RF-33); una SALIDA o un AJUSTE nunca
+  --   · la fecha no puede ser futura (RN-13)
+  -- Motivo: MySQL no permite IS NOT NULL ni funciones no deterministas dentro
+  -- de un CHECK. Se mantienen portables entre MySQL 8.0 y MariaDB.
 ) ENGINE=InnoDB;
 
 -- Detalle del movimiento (RD-07: cantidad > 0; los ajustes guardan la existencia previa)

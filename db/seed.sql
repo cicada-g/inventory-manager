@@ -1,11 +1,11 @@
 -- =============================================================================
 -- Inventory Manager · datos de prueba
--- Generado por db/scripts/generar_seed.py el 2026-11-21
+-- Generado por db/scripts/generar_seed.py el 2026-12-01
 -- Contraseña de todos los usuarios: Inventario2026*
 -- IMPORTANTE: datos completamente ficticios (protección de datos, Ley 1581 de 2012)
 -- =============================================================================
 
-USE inventory_manager;
+-- La base de datos debe estar seleccionada antes de cargar este archivo.
 
 SET NAMES utf8mb4;
 SET time_zone = '-05:00';
@@ -233,22 +233,22 @@ INSERT INTO negocio (id, nit, nombre_comercial, razon_social, tipo_negocio_id, d
 -- ---------------------------------------------------------------------------
 INSERT INTO usuario (id, nombre, apellidos, correo, telefono, hash_contrasena,
                       intentos_fallidos, bloqueado_hasta, estado, ultimo_acceso) VALUES
-  (1, 'Carlos', 'Pérez', 'admin@elprogreso.co', '300 000 00000', '$2b$12$n7APH9VDj7923vuah49hy.k7or3zHHXDBnzdTFl4k.dJ5AjP7y1Nu', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (2, 'Marta', 'Rojas', 'encargado@elprogreso.co', '300 000 00001', '$2b$12$bLve7YaSiqh5j4YxVZqz.euV/xCTL59OYV7NJjKMK/lZ8e/fbd8OC', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (3, 'Pedro', 'Ruiz', 'operador@elprogreso.co', '300 000 00002', '$2b$12$.qp1KE8CAcL2YuDvKBrKcuifO082me5DqkVTrCh2Bupw3Q3oialu.', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (4, 'Juan', 'Díaz', 'vendedor@elprogreso.co', '300 000 00003', '$2b$12$avTAuyoJ830EjM/kDEArPeL0DXGDNcGhZukfuTSgkG6etdZbp4692', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (5, 'Ana', 'Salcedo', 'auditor@elprogreso.co', '300 000 00004', '$2b$12$4qCGKpUApu1fcg6LmzFEluKaPkFJxV/yH/KxF94SUDZfonQgrIYCm', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (6, 'Carlos', 'Pérez', 'admin@lanaturaleza.co', '300 000 00005', '$2b$12$Qq66HS//p/dLyX6FmHZ7qORn.P7KZtNo2B/3/in8zzecbIaLCTWam', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (7, 'Marta', 'Rojas', 'encargado@lanaturaleza.co', '300 000 00006', '$2b$12$/iGRE/dfQDWRrYWngOgHT.ZL9BJnEoQK58kqMZ.S1BrnubbkBqR9W', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (8, 'Pedro', 'Ruiz', 'operador@lanaturaleza.co', '300 000 00007', '$2b$12$mYQ3DUvCBTGS3HnvjoZoOeKEf3rRDkzyFf9zCkig.gvSsggU0F3NK', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (9, 'Juan', 'Díaz', 'vendedor@lanaturaleza.co', '300 000 00008', '$2b$12$tpcB/XPYJR.MxYTmIKIrmeBSOTwjSB9QoU9mAgmXWyYwAk3mqDRDO', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (10, 'Ana', 'Salcedo', 'auditor@lanaturaleza.co', '300 000 00009', '$2b$12$JZugYAUistFO0D4BGMDdZ.1DM25oPam8u/jQy0xcvlQZnSKVkdqFC', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (11, 'Carlos', 'Pérez', 'admin@vidaanimal.co', '300 000 00010', '$2b$12$QC0WYuWnwLMTGLAAaZCBxOOoMCqGAZjMR1hlTACRtAj0/2EAbw3Pe', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (12, 'Marta', 'Rojas', 'encargado@vidaanimal.co', '300 000 00011', '$2b$12$XfzR59j4xglrTNiLBL0lcOeL98cmz8O/kZu/jx934Hp5BsKVIFPrW', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (13, 'Pedro', 'Ruiz', 'operador@vidaanimal.co', '300 000 00012', '$2b$12$YCcD6bYdaGgjZUfDul1bBOw.lxBTcwb0K79Rvtch8VDUwTyuOztJi', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (14, 'Juan', 'Díaz', 'vendedor@vidaanimal.co', '300 000 00013', '$2b$12$EV5a0yeEkM/ZxlSk4wBNOef.X1dJSNCyQatixjYSEkkMvAipNsnsi', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (15, 'Ana', 'Salcedo', 'auditor@vidaanimal.co', '300 000 00014', '$2b$12$.WMpMMCPRUYy5KJUOqjR1uniFFukH.7Mn9nJQEI.imHgyJ2.eoI5u', 0, NULL, 'ACTIVO', '2026-11-20'),
-  (16, 'Andrés', 'Molina', 'andres@multinegocio.co', '300 000 00015', '$2b$12$B4/Mx9qf8xwguM1QylDRFuVESos.8d9J1o7dbrdpP8aADpGYb3uku', 0, NULL, 'ACTIVO', '2026-11-20');
+  (1, 'Carlos', 'Pérez', 'admin@elprogreso.co', '300 000 00000', '$2b$12$myDCFoovQv6R39UtZzIFWuM2fWuE9JMO2Fnqz3hR0HWBMOEQsSFJ.', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (2, 'Marta', 'Rojas', 'encargado@elprogreso.co', '300 000 00001', '$2b$12$vwZIHreEe5iCVwSBLNiPuOg6r2zBBU.DYzJBWxI8iE/9Mvw3gXij6', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (3, 'Pedro', 'Ruiz', 'operador@elprogreso.co', '300 000 00002', '$2b$12$T1cg8IYwpaiOqnFAZA3pReSLwBnBDXrortlZrPSuSBVWcKlhlerA6', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (4, 'Juan', 'Díaz', 'vendedor@elprogreso.co', '300 000 00003', '$2b$12$w6IegS0vXMPCB6eaHUhhEOSm.OaDyf4E1jmSFSG.NLvQ8na6aGGjq', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (5, 'Ana', 'Salcedo', 'auditor@elprogreso.co', '300 000 00004', '$2b$12$FWirNtod275Wl83b.p3BWe3dT..ltB01pDJ9UwPCPO9Pkrfa45AU6', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (6, 'Carlos', 'Pérez', 'admin@lanaturaleza.co', '300 000 00005', '$2b$12$7U9Jk.cNnmxsmdHigkYUyuohLJLhRSvYnR7hms7tFGKJvX7DRqg4q', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (7, 'Marta', 'Rojas', 'encargado@lanaturaleza.co', '300 000 00006', '$2b$12$lSRqw2dqhYUYkm4qFbGhfu6fxDCrvQktJMSn9qH.6f.VOOc1AMZWu', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (8, 'Pedro', 'Ruiz', 'operador@lanaturaleza.co', '300 000 00007', '$2b$12$vuFO.c7hw1JMHokwOIJyKOVd0kUdQCNvZppEf8KoFaurhjToyqTb.', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (9, 'Juan', 'Díaz', 'vendedor@lanaturaleza.co', '300 000 00008', '$2b$12$ZD05LwnfFZbkUM34Gl6wFu3dIRwjvRIQLx9hde9/Dze.V1ejplpVa', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (10, 'Ana', 'Salcedo', 'auditor@lanaturaleza.co', '300 000 00009', '$2b$12$lj.Fkg2EEvnWUorHSoG/5.pKJjDuRqPO9H0t4a6mRgXpHhnvn.ozS', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (11, 'Carlos', 'Pérez', 'admin@vidaanimal.co', '300 000 00010', '$2b$12$Kv0SpP.wj2x04Q8ub.evPOTkrUH/wjEjsSnXYGoEzJ4o5V/0vZHK6', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (12, 'Marta', 'Rojas', 'encargado@vidaanimal.co', '300 000 00011', '$2b$12$lc3u38rxkIsWNEVv7Ib/quUpoH894T4V.TRy.QiYcwG1S6KAwcy6i', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (13, 'Pedro', 'Ruiz', 'operador@vidaanimal.co', '300 000 00012', '$2b$12$H4T/EVJ0HwzXdYNW40rrUOaTheLssXSehgFE2o3Q5N8tIXSGEqJ7.', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (14, 'Juan', 'Díaz', 'vendedor@vidaanimal.co', '300 000 00013', '$2b$12$sAdivrkqd6wJsLFNXHICnen3OnDKlDshhsVX6mV/8B3qgg.xX37Ni', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (15, 'Ana', 'Salcedo', 'auditor@vidaanimal.co', '300 000 00014', '$2b$12$7c9ehGFYw/OQZSE5JBI3GuF9H5Xzx0NpEaeoDlsXm4LsZq.n5LbnG', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00'),
+  (16, 'Andrés', 'Molina', 'andres@multinegocio.co', '300 000 00015', '$2b$12$aAptNeHOvi6HyC/RLOe4rOz94Tn/EbK/lglCzvqwRptTgYVvz3M4a', 0, NULL, 'ACTIVO', '2026-11-20 08:15:00');
 
 -- ---------------------------------------------------------------------------
 -- Usuarios por negocio y rol (RN-04)
@@ -6148,12 +6148,12 @@ INSERT INTO bitacora_actividad (negocio_id, usuario_id, usuario_email, accion, e
   (2, 6, 'admin@lanaturaleza.co', 'CREAR', 'PRODUCTO', 181, 'Registro de producto', '2026-01-10 10:00:00'),
   (2, 6, 'admin@lanaturaleza.co', 'CREAR', 'PRODUCTO', 182, 'Registro de producto', '2026-01-10 10:00:00'),
   (2, 6, 'admin@lanaturaleza.co', 'CREAR', 'PRODUCTO', 183, 'Registro de producto', '2026-01-10 10:00:00'),
-  (2, 7, 'encargado@lanaturaleza.co', 'MOVIMIENTO', 'MOVIMIENTO', 1, 'Registro de entrada de mercancía', '2026-11-02 10:00:00'),
+  (2, 7, 'encargado@lanaturaleza.co', 'MOVIMIENTO', 'MOVIMIENTO', 772, 'Registro de entrada de mercancía', '2026-11-02 10:00:00'),
   (3, 11, 'admin@vidaanimal.co', 'CREAR', 'NEGOCIO', 3, 'Alta del negocio y sus catálogos', '2026-01-10 10:00:00'),
   (3, 11, 'admin@vidaanimal.co', 'CREAR', 'PRODUCTO', 351, 'Registro de producto', '2026-01-10 10:00:00'),
   (3, 11, 'admin@vidaanimal.co', 'CREAR', 'PRODUCTO', 352, 'Registro de producto', '2026-01-10 10:00:00'),
   (3, 11, 'admin@vidaanimal.co', 'CREAR', 'PRODUCTO', 353, 'Registro de producto', '2026-01-10 10:00:00'),
-  (3, 12, 'encargado@vidaanimal.co', 'MOVIMIENTO', 'MOVIMIENTO', 1, 'Registro de entrada de mercancía', '2026-11-02 10:00:00');
+  (3, 12, 'encargado@vidaanimal.co', 'MOVIMIENTO', 'MOVIMIENTO', 1519, 'Registro de entrada de mercancía', '2026-11-02 10:00:00');
 
 -- ===========================================================================
 -- RESUMEN DEL CONJUNTO DE PRUEBA

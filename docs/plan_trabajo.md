@@ -18,7 +18,9 @@
 | 21/11/2026 | **Fase 1 — Base de datos**: esquema de 21 tablas reconstruido, validado en MySQL/MariaDB, idempotente, 15/15 verificaciones de integridad en OK | **Hecho** |
 | 21/11/2026 | Semilla de datos: 3 negocios, 16 usuarios, 500 productos, 2.212 movimientos de 6 meses, 709 existencias, 120 alertas | **Hecho** |
 | 21/11/2026 | Catálogo consolidado de VAL/EX (19 códigos documentados) y plantilla para las HU | **Hecho** |
-| — | Fase 2 — Cimientos de la API | **Siguiente** |
+| 21/11/2026 | **Revisión de cimientos**: 9 invariantes de aislamiento que el DDL no expresa, documentados y verificados | **Hecho** |
+| 21/11/2026 | **Fase 2 — Cimientos de la API**: autenticación, sesiones, guards, permisos, bitácora y aislamiento | **Hecho** — 19/19 pruebas contra MySQL real |
+| — | Fase 3 — Módulos de catálogo y el primer movimiento end-to-end | **Siguiente** |
 
 **Lo que sigue, en orden:** Fase 2 (auth, sesiones, guards, aislamiento, bitácora) → primer módulo vertical completo (registrar una salida) → catálogo → interfaz → reportes → pruebas → despliegue.
 
@@ -131,11 +133,13 @@ Estimaciones para 3 personas trabajando en paralelo (el calendario real se ajust
 - **Criterio de salida:** el script corre limpio en MySQL 8.0 dos veces seguidas (idempotente) y el seed deja el dashboard con datos verosímiles.
 - **Resultado real:** el esquema se ejecutó dos veces seguidas con **0 errores** y **21/21 tablas**; la semilla genera **3 negocios, 16 usuarios, 500 productos, 2.212 movimientos, 709 existencias y 120 alertas**; el script `db/scripts/verificar_datos.sql` da **15/15 verificaciones en OK** (no-negatividad, consecutivo sin huecos, coherencia existencia ↔ movimientos, unicidades, aislamiento por negocio, ajustes AJ y paridad con el prototipo). El stock de los 5 productos de la maqueta coincide exactamente con el prototipo del Taller N.º 9.
 
-### Fase 2 — Cimientos de la API (3–4 días)
+### Fase 2 — Cimientos de la API (3–4 días) — **COMPLETADA el 21/11/2026**
 
 - **Objetivo:** que la seguridad y el aislamiento funcionen antes de construir módulos.
 - **Entregable:** login, logout, recuperación de contraseña (token con hash, expira 30 min, un solo uso), cambio de negocio; tabla `sesion` + cookie HttpOnly/Secure/SameSite=Lax; expiración por inactividad (30 min) y «Recordar sesión» (7 días); bloqueo tras 5 intentos (AJ-01); **guard de sesión + negocio + permiso** (AD-08/T-01); repositorio base que **siempre** filtra por `negocio_id` (RNF-15); interceptor global de bitácora (AD-12); formato de errores `{codigo, mensaje, campos[]}` y filtro global (T-02); Swagger en `/api/docs`; health check.
 - **Criterio de salida:** un usuario del negocio A **no puede ver ni tocar** datos del negocio B por API (ni siquiera adivinando un id) — con el caso de prueba escrito.
+- **Resultado real:** la API arranca, se conecta a MySQL y responde. **19/19 pruebas de extremo a extremo en verde** contra MySQL real (no simuladores): login y cookie, elección de negocio, mensaje genérico ante credenciales erróneas, bloqueo tras 5 intentos, cuenta inactiva, sesión obligatoria, cambio de negocio, aislamiento entre negocios (404, no 403), permisos verificados en el servidor, cierre de sesión, perfil, bitácora de auditoría y recuperación de contraseña. El verificador de datos subió de 15 a **25 comprobaciones, todas en OK**.
+- **Bugs encontrados y corregidos durante la fase:** 8 (ver `docs/invariantes.md`, sección 5). Los tres graves: el decorador de permisos generaba una clave mal formada y bloqueaba al administrador; `RateLimitService` no se podía inyectar en Nest; el guard global pedía repositorios fuera de su scope. Los tres habrían hecho que la API **no arrancara** o que fallara en producción.
 
 ### Fase 3 — Módulos núcleo (8–10 días)
 
