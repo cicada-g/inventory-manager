@@ -106,7 +106,8 @@ export class ReportesService {
 
   async movimientos(negocioId: number, filtros: FiltrosReporteDto): Promise<Reporte> {
     const filas = await this.dataSource.query(
-      'SELECT m.numero, m.tipo, m.fecha, p.nombre AS producto, a.nombre AS almacen, ' +
+      "SELECT m.numero, m.tipo, DATE_FORMAT(m.fecha, '%Y-%m-%d') AS fecha, " +
+        'p.nombre AS producto, a.nombre AS almacen, ' +
         'd.cantidad, m.costo_total, u.nombre AS responsable, m.estado ' +
         'FROM movimiento m ' +
         'LEFT JOIN movimiento_detalle d ON d.movimiento_id = m.id ' +

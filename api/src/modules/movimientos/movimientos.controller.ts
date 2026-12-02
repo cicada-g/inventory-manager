@@ -14,6 +14,13 @@ import { MovimientosService } from './movimientos.service';
 export class MovimientosController {
   constructor(private readonly movimientos: MovimientosService) {}
 
+  @Get('motivos')
+  @RequirePermissions('MOVIMIENTOS', 'CONSULTAR')
+  @ApiOperation({ summary: 'Motivos de salida y de ajuste' })
+  async motivos(@Query('tipo') tipo?: 'SALIDA' | 'AJUSTE'): Promise<unknown> {
+    return this.movimientos.motivos(tipo);
+  }
+
   @Post('entradas')
   @RequirePermissions('ENTRADAS', 'CREAR')
   @AuditoriaEnTransaccion()

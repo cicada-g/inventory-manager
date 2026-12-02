@@ -25,11 +25,19 @@ import crypt
 random.seed(42)  # reproducible: el mismo seed, el mismo SQL
 
 SALIDA = sys.argv[1] if len(sys.argv) > 1 else "db/seed.sql"
-FECHA_FIN = date(2026, 11, 20)     # ninguna fecha futura (RN-13)
-FECHA_INICIO = date(2026, 5, 21)   # 6 meses de operación (RF-09, RF-50)
-FECHA_CARGA  = date(2026, 4, 1)    # la carga inicial de inventario es anterior
-                                   # a la ventana de 6 meses: así la gráfica del
-                                   # dashboard no muestra un pico artificial
+
+# El historial se genera RELATIVO a la fecha en que se corre el script.
+# Con fechas fijas, en unos meses el tablero mostraria meses vacios: el
+# dashboard calcula la ventana de 6 meses a partir del reloj del servidor.
+# Los datos de prueba deben verse siempre recientes.
+HOY = date.today()
+FECHA_FIN = HOY - timedelta(days=12)             # ninguna fecha futura (RN-13)
+# 7 meses de operación: el tablero muestra los últimos 6 (RF-09), y con un mes
+# extra la ventana siempre cae dentro del histórico y no se ve a medias
+FECHA_INICIO = FECHA_FIN - timedelta(days=213)
+FECHA_CARGA = FECHA_INICIO - timedelta(days=50)  # la carga inicial es anterior a la
+                                                # ventana de 6 meses: así la gráfica
+                                                # no muestra un pico artificial
 PASSWORD = "Inventario2026*"       # contraseña de todos los usuarios de prueba
 
 out = []
@@ -480,7 +488,7 @@ for neg in NEGOCIOS:
         partes = nombre_completo.split(" ")
         correo = f"{alias}@{neg['dominio']}"
         usuarios.append((uid, partes[0], " ".join(partes[1:]), correo))
-        usuario_negocio.append((uid, nid, rol_id, date(2026, 1, 10) + timedelta(days=rol_id * 5)))
+        usuario_negocio.append((uid, nid, rol_id, FECHA_CARGA + timedelta(days=rol_id * 5)))
         neg_usuarios.append((uid, rol_id, nombre_completo))
         uid += 1
 
@@ -584,9 +592,9 @@ for neg in NEGOCIOS:
 # usuario multi-negocio (demuestra RN-04: mismo usuario, rol distinto en cada negocio)
 multi_uid = uid
 usuarios.append((multi_uid, "Andrés", "Molina", "andres@multinegocio.co"))
-usuario_negocio.append((multi_uid, 1, 1, date(2026, 1, 10)))     # Administrador en el negocio 1
-usuario_negocio.append((multi_uid, 2, 5, date(2026, 2, 3)))      # Auditor en el negocio 2
-usuario_negocio.append((multi_uid, 3, 5, date(2026, 3, 15)))     # Auditor en el negocio 3
+usuario_negocio.append((multi_uid, 1, 1, FECHA_CARGA))           # Administrador en el negocio 1
+usuario_negocio.append((multi_uid, 2, 5, FECHA_CARGA + timedelta(days=20)))      # Auditor en el negocio 2
+usuario_negocio.append((multi_uid, 3, 5, FECHA_CARGA + timedelta(days=40)))     # Auditor en el negocio 3
 uid += 1
 
 # hashes bcrypt: uno por usuario
@@ -601,7 +609,7 @@ w("                      intentos_fallidos, bloqueado_hasta, estado, ultimo_acce
 vals = []
 for i, (_uid, n, ap, correo) in enumerate(usuarios):
     vals.append(f"  ({_uid}, {q(n)}, {q(ap)}, {q(correo)}, {q('300 000 000' + str(i).zfill(2))}, "
-                f"{q(pw_hashes[correo])}, 0, NULL, 'ACTIVO', {q('2026-11-20 08:15:00')})")
+                f"{q(pw_hashes[correo])}, 0, NULL, 'ACTIVO', {q(str(FECHA_FIN - timedelta(days=1)) + ' 08:15:00')})")
 w(",\n".join(vals) + ";")
 
 bloque("Usuarios por negocio y rol (RN-04)")
@@ -751,7 +759,7 @@ for pid, objetivo in hero_por_negocio.items():
         mov_global += 1
         n = mov_seq[1] + 1
         mov_seq[1] = n
-        mov_rows.append((mov_global, 1, f"MOV-{n:04d}", "AJUSTE", "COMPLETADO", date(2026, 11, 10),
+        mov_rows.append((mov_global, 1, f"MOV-{n:04d}", "AJUSTE", "COMPLETADO", FECHA_FIN - timedelta(days=2),
                          None, 2, "Ajuste de arranque (paridad con el prototipo del Taller 9)"))
         det_rows.append((mov_global, 1, pid, k[1], abs(diferencia), None, anterior,
                          1 if diferencia > 0 else -1))
@@ -807,11 +815,11 @@ for neg in NEGOCIOS:
         total = sum(c for (pp, _a), c in exi.items() if pp == p["id"])
         if total == 0:
             notifs.append((nid_cont, n, "AGOTADO", p["id"], None,
-                           f"{p['nombre']} está agotado", date(2026, 11, 19)))
+                           f"{p['nombre']} está agotado", FECHA_FIN - timedelta(days=1)))
             nid_cont += 1
         elif total <= p["smin"]:
             notifs.append((nid_cont, n, "STOCK_BAJO", p["id"], None,
-                           f"{p['nombre']} tiene stock bajo ({total} unidades)", date(2026, 11, 19)))
+                           f"{p['nombre']} tiene stock bajo ({total} unidades)", FECHA_FIN - timedelta(days=1)))
             nid_cont += 1
 w("INSERT INTO notificacion (id, negocio_id, tipo, producto_id, almacen_id, mensaje, creada_en) VALUES")
 w(",\n".join(f"  ({i}, {n}, {q(t)}, {p}, {q(a)}, {q(m)}, {q(str(f) + ' 09:00:00')})"
@@ -827,11 +835,11 @@ for mid, nid, *_rest in mov_rows:
 for neg in NEGOCIOS:
     n = neg["id"]
     usr = neg["_usuarios"][0][0]
-    bits.append((n, usr, "CREAR", "NEGOCIO", n, "Alta del negocio y sus catálogos", date(2026, 1, 10)))
+    bits.append((n, usr, "CREAR", "NEGOCIO", n, "Alta del negocio y sus catálogos", FECHA_CARGA))
     for pid in neg["_prod"][:3]:
-        bits.append((n, usr, "CREAR", "PRODUCTO", pid, "Registro de producto", date(2026, 1, 10)))
+        bits.append((n, usr, "CREAR", "PRODUCTO", pid, "Registro de producto", FECHA_CARGA))
     bits.append((n, neg["_usuarios"][1][0], "MOVIMIENTO", "MOVIMIENTO", primer_movimiento[n],
-                 "Registro de entrada de mercancía", date(2026, 11, 2)))
+                 "Registro de entrada de mercancía", FECHA_INICIO))
 w("INSERT INTO bitacora_actividad (negocio_id, usuario_id, usuario_email, accion, entidad, entidad_id,")
 w("                               descripcion, creada_en) VALUES")
 vals = []

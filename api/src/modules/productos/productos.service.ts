@@ -97,6 +97,23 @@ export class ProductosService {
     };
   }
 
+  /** Catalogo de unidades de medida, para el formulario de producto. */
+  async unidades(): Promise<{ unidades: Record<string, unknown>[] }> {
+    const unidades = await this.unidadRepo
+      .createQueryBuilder('u')
+      .where('u.estado = :estado', { estado: 'ACTIVO' })
+      .orderBy('u.nombre', 'ASC')
+      .getMany();
+
+    return {
+      unidades: unidades.map((unidad) => ({
+        id: unidad.id,
+        nombre: unidad.nombre,
+        abreviatura: unidad.abreviatura,
+      })),
+    };
+  }
+
   async detalle(id: number, negocioId: number): Promise<Record<string, unknown>> {
     const producto = await this.repo.findOne({
       where: { id, negocioId },
@@ -118,7 +135,7 @@ export class ProductosService {
 
     const movimientos = await this.detalleRepo
       .createQueryBuilder('d')
-      .leftJoin('d.movimiento', 'movimiento')
+      .leftJoinAndSelect('d.movimiento', 'movimiento')
       .where('d.producto_id = :id', { id })
       .andWhere('d.negocio_id = :negocioId', { negocioId })
       .orderBy('movimiento.fecha', 'DESC')

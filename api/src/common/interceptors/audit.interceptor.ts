@@ -8,6 +8,28 @@ import { RequestConUsuario } from '../contexto/request-context';
 import { AuditService } from '../../modules/audit/audit.service';
 
 /**
+ * Describe la accion de forma legible para la bitacora.
+ * Sin esto, el tablero mostraria codigos como 'EDITAR' en vez de una frase.
+ */
+function descripciónLegible(metadatos: MetadatosAuditoria): string {
+  const acciones: Record<string, string> = {
+    CREAR: 'Se creó',
+    EDITAR: 'Se editó',
+    ELIMINAR: 'Se eliminó',
+    DESACTIVAR: 'Se desactivó',
+    REACTIVAR: 'Se reactivó',
+    ANULAR: 'Se anuló',
+    CAMBIAR_ESTADO: 'Se cambió el estado de',
+    CAMBIAR_NEGOCIO_ACTIVO: 'Se cambió el negocio activo a',
+    EDITAR_PERMISOS: 'Se editaron los permisos de',
+    CERRAR: 'Se cerró',
+  };
+
+  const verbo = acciones[metadatos.accion] ?? metadatos.accion;
+  return verbo + ' ' + metadatos.entidad.toLowerCase();
+}
+
+/**
  * Interceptor global de auditoria (AD-12).
  *
  * Registra toda operacion marcada con @Audit() una vez la peticion termina
@@ -59,7 +81,7 @@ export class AuditInterceptor implements NestInterceptor {
               accion: metadatos.accion,
               entidad: metadatos.entidad,
               entidadId,
-              descripcion: metadatos.descripcion,
+              descripcion: metadatos.descripcion ?? descripciónLegible(metadatos),
               ip,
               userAgent,
             })

@@ -116,6 +116,30 @@ export class RolesService {
     return this.detalle(rol.id, negocioId);
   }
 
+  /** Catalogo completo de permisos, agrupado por modulo (para la matriz). */
+  async catalogoPermisos(): Promise<{ modulos: Record<string, unknown>[] }> {
+    const permisos = await this.permisoRepo
+      .createQueryBuilder('p')
+      .orderBy('p.modulo', 'ASC')
+      .addOrderBy('p.accion', 'ASC')
+      .getMany();
+
+    const grupos = new Map<string, { modulo: string; permisos: { clave: string; accion: string; descripcion: string | null }[] }>();
+
+    for (const permiso of permisos) {
+      if (!grupos.has(permiso.modulo)) {
+        grupos.set(permiso.modulo, { modulo: permiso.modulo, permisos: [] });
+      }
+      grupos.get(permiso.modulo)!.permisos.push({
+        clave: permiso.clave,
+        accion: permiso.accion,
+        descripcion: permiso.descripcion,
+      });
+    }
+
+    return { modulos: Array.from(grupos.values()) };
+  }
+
   async permisosDeRol(rolId: number): Promise<string[]> {
     const asignaciones = await this.rolPermisoRepo
       .createQueryBuilder('rp')

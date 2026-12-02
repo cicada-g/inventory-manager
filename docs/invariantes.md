@@ -99,6 +99,9 @@ en el verificador.
 | E-13 | `leftJoin` sin `AndSelect` en los listados | Los nombres de categoria, proveedor y almacen salian `null` |
 | E-14 | `@Query()` sin nombre junto a `@Query('formato')` en el mismo endpoint | La exportacion de reportes fallaba con 400: el validador recibia los demas parametros de la URL |
 | E-15 | `save()` no carga las relaciones de TypeORM | La respuesta de crear usuario salia con todos los campos en `null` |
+| E-16 | Las consultas crudas devolvian las fechas como objetos `Date` | Las fechas se mostraban como `Wed Dec 02 2026` en vez de `AAAA-MM-DD`: incumplimiento de RNF-04 |
+| E-17 | `leftJoin` sin `AndSelect` en el historial del producto | El historial de movimientos salia vacio y React avisaba de claves duplicadas |
+| E-18 | La semilla usaba fechas fijas (2026) | El tablero calcula su ventana de 6 meses con el reloj del servidor: en unos meses se verian meses vacios |
 
 ### 5.1 Hallazgos de la revision de la Fase 3
 

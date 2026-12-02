@@ -74,6 +74,9 @@ Estas ya están firmes y no se vuelve a discutir en esta fase:
 | **D-06** | **La lectura de las alertas es por usuario** (`notificacion_lectura`) | AJ-05: antes, si alguien leía la alerta, desaparecía para los demás del negocio |
 | **D-07** | **El nombre del archivo exportado lleva negocio, fecha y usuario** | RN-35.3 |
 | **D-08** | **Se crea el permiso `MOVIMIENTOS:EDITAR`** y se asigna al Administrador y al Encargado | Sin él, RN-06 es imposible de cumplir (punto 14 de esta acta) |
+| **D-09** | **El CSS del prototipo se reutiliza tal cual**; los ajustes propios van en `web/src/styles/aplicacion.css` | La interfaz real se ve como la maqueta y el prototipo del Taller N.º 9 sigue siendo un entregable intacto |
+| **D-10** | **El `DatePicker` es un componente propio, no un `input type="date"`** | El nativo muestra el formato del navegador: es el punto 5 de los puntos abiertos del SRS y un incumplimiento de RNF-04 |
+| **D-11** | **La semilla genera el historial con fechas relativas al día en que se carga** | El tablero calcula su ventana de 6 meses con el reloj del servidor: con fechas fijas, en unos meses se verian meses vacios |
 
 ---
 

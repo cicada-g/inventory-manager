@@ -1,0 +1,18 @@
+/* =============================================================================
+ * Ajustes propios de la aplicacion web.
+ *
+ * El CSS del prototipo (variables, main, responsive) se usa tal cual. Este
+ * archivo solo resuelve detalles que solo existen en la version con datos
+ * reales: cifras largas que se partian en dos lineas.
+ * =============================================================================
+
+/* Los valores del tablero (dinero, totales) no deben partirse en dos lineas */
+.kpi .value {
+  white-space: nowrap;
+  font-size: clamp(17px, 1.9vw, 26px);
+}
+
+/* Las cifras de las tablas tampoco: el precio se lee de un vistazo */
+.cifra {
+  white-space: nowrap;
+}

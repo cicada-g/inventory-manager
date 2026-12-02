@@ -23,6 +23,13 @@ export class RolesController {
     return this.servicio.listar(paginacion, contexto.negocioId as number);
   }
 
+  @Get('catalogo-permisos')
+  @RequirePermissions('ROLES', 'CONSULTAR')
+  @ApiOperation({ summary: 'Catalogo completo de permisos del sistema' })
+  async catalogo(): Promise<unknown> {
+    return this.servicio.catalogoPermisos();
+  }
+
   @Get(':id')
   @RequirePermissions('ROLES', 'CONSULTAR')
   @ApiOperation({ summary: 'Detalle de un rol con sus permisos (RF-43)' })

@@ -36,3 +36,8 @@ dumps/
 # TypeScript
 *.tsbuildinfo
 api/dist/
+
+# Cliente web
+web/dist/
+web/node_modules/
+web/capturas/

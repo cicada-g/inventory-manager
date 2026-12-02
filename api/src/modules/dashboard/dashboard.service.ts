@@ -68,7 +68,7 @@ export class DashboardService {
   /** Ultimos movimientos del negocio (RF-10). */
   async ultimosMovimientos(negocioId: number, limite = 8): Promise<Record<string, unknown>[]> {
     const filas = await this.dataSource.query(
-      'SELECT m.id, m.numero, m.tipo, m.estado, m.fecha, ' +
+      "SELECT m.id, m.numero, m.tipo, m.estado, DATE_FORMAT(m.fecha, '%Y-%m-%d') AS fecha, " +
         'p.nombre AS producto, a.nombre AS almacen, d.cantidad ' +
         'FROM movimiento m ' +
         'LEFT JOIN movimiento_detalle d ON d.movimiento_id = m.id ' +
@@ -121,7 +121,8 @@ export class DashboardService {
   /** Actividad reciente: la bitacora de auditoria (RF-10, RF-55). */
   async actividadReciente(negocioId: number, limite = 8): Promise<Record<string, unknown>[]> {
     const filas = await this.dataSource.query(
-      'SELECT b.id, b.accion, b.entidad, b.entidad_id, b.descripcion, b.usuario_email, b.creada_en ' +
+      "SELECT b.id, b.accion, b.entidad, b.entidad_id, b.descripcion, b.usuario_email, " +
+        "DATE_FORMAT(b.creada_en, '%Y-%m-%d %H:%i') AS creada_en " +
         'FROM bitacora_actividad b ' +
         'WHERE b.negocio_id = ? ' +
         'ORDER BY b.id DESC LIMIT ' +

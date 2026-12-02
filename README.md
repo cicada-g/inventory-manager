@@ -155,6 +155,27 @@ Las pruebas corren contra MySQL real, no contra simuladores: login, bloqueo de
 cuenta, expiración de sesión, permisos verificados en el servidor, bitácora y
 aislamiento entre negocios.
 
+## Interfaz web
+
+React + TypeScript + Vite. Reutiliza **el CSS del prototipo tal cual** (`variables.css`, `main.css`, `responsive.css`), así que la aplicación real se ve como la maqueta.
+
+```bash
+cd web && npm install && npm run dev        # desarrollo, con proxy a la API
+cd web && npm run build                      # compila a web/dist
+```
+
+**33 rutas** verificadas con un navegador real (Chromium): todas renderizan con datos, sin errores de consola y sin desborde horizontal a 360 px.
+
+```bash
+node web/scripts/recorrer_rutas.mjs http://localhost:4173   # recorrido + capturas
+```
+
+Las capturas quedan en `web/capturas/`. El script inicia sesión, recorre cada ruta y comprueba que haya filas, campos o datos: es la prueba automática de que la interfaz está viva.
+
+Componentes reutilizables: `AppShell`, `DataTable`, `FormField`, `Modal`, `StatusBadge`, `DatePicker`, `KpiCard`, `BarChart`, `EmptyState`, `PageState` y los dos genéricos de catálogo (`ListadoCatalogo`, `FormularioCatalogo`) que evitan repetir 15 pantallas casi idénticas.
+
+> **El `DatePicker` no usa `input type="date"`.** El prototipo lo usaba y por eso mostraba el formato del navegador (11/11/2026), que es el punto 5 de los puntos abiertos del SRS. El componente propio valida y muestra siempre `AAAA-MM-DD` (RNF-04).
+
 ## Documentación
 
 | Documento | Para qué |
@@ -174,6 +195,7 @@ aislamiento entre negocios.
 | Modelo de datos | **Hecho** — 21 tablas, validado, 25/25 verificaciones de integridad en OK |
 | Datos de prueba | **Hecho** — 3 negocios, 6 meses de historial verificado |
 | API REST | **Fase 2 hecha** — autenticación, sesiones, permisos, bitácora y aislamiento |
+| Interfaz web React | **Fase 5 hecha** — 33 rutas verificadas con navegador real |
 | Módulos de catálogo y movimientos | **Fase 3 hecha** — productos, categorías, proveedores, almacenes, existencias, entradas, salidas, ajustes y anulación |
 | Dashboard, reportes, exportación, usuarios y roles | **Fase 4 hecha** — con PDF y XLSX generados en el servidor |
 | Aplicación web React | Pendiente (Fase 5) |

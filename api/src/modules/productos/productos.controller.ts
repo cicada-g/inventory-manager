@@ -24,6 +24,13 @@ export class ProductosController {
     return this.servicio.listar(filtros, filtros, contexto.negocioId as number);
   }
 
+  @Get('unidades')
+  @RequirePermissions('PRODUCTOS', 'CONSULTAR')
+  @ApiOperation({ summary: 'Catalogo de unidades de medida' })
+  async unidades(): Promise<unknown> {
+    return this.servicio.unidades();
+  }
+
   @Get(':id')
   @RequirePermissions('PRODUCTOS', 'CONSULTAR')
   @ApiOperation({ summary: 'Detalle del producto con existencias e historial (RF-14)' })

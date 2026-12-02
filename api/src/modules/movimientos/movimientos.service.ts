@@ -448,6 +448,26 @@ export class MovimientosService {
     });
   }
 
+  /** Motivos de salida y de ajuste, para el formulario de movimiento. */
+  async motivos(tipo?: 'SALIDA' | 'AJUSTE'): Promise<{ motivos: Record<string, unknown>[] }> {
+    const qb = this.dataSource
+      .getRepository(MotivoMovimientoEntity)
+      .createQueryBuilder('m')
+      .where('m.estado = :estado', { estado: 'ACTIVO' });
+    if (tipo) {
+      qb.andWhere('m.tipo = :tipo', { tipo });
+    }
+    const motivos = await qb.orderBy('m.nombre', 'ASC').getMany();
+    return {
+      motivos: motivos.map((motivo) => ({
+        id: motivo.id,
+        tipo: motivo.tipo,
+        nombre: motivo.nombre,
+        requiereObservacion: motivo.requiereObservacion === 1,
+      })),
+    };
+  }
+
   // -----------------------------------------------------------------
   // RF-36, RF-37 · historial y detalle
   // -----------------------------------------------------------------
