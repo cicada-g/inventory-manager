@@ -176,6 +176,52 @@ Componentes reutilizables: `AppShell`, `DataTable`, `FormField`, `Modal`, `Statu
 
 > **El `DatePicker` no usa `input type="date"`.** El prototipo lo usaba y por eso mostraba el formato del navegador (11/11/2026), que es el punto 5 de los puntos abiertos del SRS. El componente propio valida y muestra siempre `AAAA-MM-DD` (RNF-04).
 
+## Pruebas de carga
+
+Conjunto de datos aparte con el peor caso de los requisitos no funcionales: **50 negocios con 10.000 productos cada uno** (500.000 productos) y 100 usuarios concurrentes.
+
+```bash
+python3 db/scripts/generar_dataset_rendimiento.py     # crea inventory_manager_perf
+
+# la API debe apuntar a esa base
+DB_NAME=inventory_manager_perf npm run start:prod
+
+k6 run -e BASE=http://127.0.0.1:3000/api/v1 api/test/carga/k6-inventario.js
+```
+
+| Escenario | Requisito | Umbral |
+| --- | --- | --- |
+| Listados paginados sobre 10.000 productos | RNF-08 | p95 < 3.000 ms |
+| Entradas y ajustes | RNF-09 | p95 < 2.000 ms |
+| 100 usuarios concurrentes en 50 negocios | RNF-10 | p95 < 3.000 ms y menos del 1 % de errores |
+
+Los resultados están en `api/test/carga/resultados/` y en `docs/informe_pruebas_carga.md`.
+
+## Despliegue
+
+```bash
+cp .env.example .env          # cambiar contraseñas y SESSION_SECRET
+docker compose up -d --build
+```
+
+| Servicio | Qué es |
+| --- | --- |
+| `db` | MySQL 8.0 con InnoDB |
+| `api` | API NestJS, imagen de dos etapas, corre como usuario sin privilegios |
+| `web` | interfaz React compilada y servida por Nginx |
+| `nginx` | termina TLS y reparte el tráfico |
+| `backup` | respaldo diario con rotación de 30 días |
+
+Para probar un respaldo (imprescindible: un respaldo sin restaurar no es un respaldo): `sh scripts/restaurar.sh`.
+
+## Manuales
+
+| Manual | Para quién |
+| --- | --- |
+| [instalación.md](docs/manuales/instalacion.md) | quien instala el sistema |
+| [usuario.md](docs/manuales/usuario.md) | quien usa el sistema a diario |
+| [operacion.md](docs/manuales/operacion.md) | quien queda a cargo del servidor |
+
 ## Documentación
 
 | Documento | Para qué |
@@ -200,7 +246,9 @@ Componentes reutilizables: `AppShell`, `DataTable`, `FormField`, `Modal`, `Statu
 | Dashboard, reportes, exportación, usuarios y roles | **Fase 4 hecha** — con PDF y XLSX generados en el servidor |
 | Aplicación web React | Pendiente (Fase 5) |
 | Pruebas | **61/61 de extremo a extremo en verde** contra MySQL real |
-| Despliegue y manuales | Pendiente |
+| Carga (RNF-08 a RNF-10) | **Hecha** — k6 con 50 negocios y 500.000 productos |
+| Plan de pruebas y trazabilidad | **Hecho** — 37/37 historias con caso automatizado |
+| Despliegue y manuales | **Hecho** — Docker, Nginx, respaldo, restauración y tres manuales |
 
 ## Alcance de la entrega
 

@@ -1,0 +1,81 @@
+# =============================================================================
+# Inventory Manager · integracion continua (AD-13)
+# =============================================================================
+# Cada push y cada pull request ejecutan: comprobacion de tipos, pruebas de
+# extremo a extremo contra un MySQL real, y compilacion de ambas aplicaciones.
+# =============================================================================
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: clave_ci
+          MYSQL_DATABASE: inventory_manager_test
+          MYSQL_USER: inventory_app
+          MYSQL_PASSWORD: CambiarEstaClave
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: api/package-lock.json
+
+      - name: Instalar dependencias de la API
+        working-directory: api
+        run: npm ci
+
+      - name: Cargar el esquema y los datos de prueba
+        run: |
+          mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE IF NOT EXISTS inventory_manager_test;"
+          mysql -h 127.0.0.1 -uroot -proot inventory_manager_test < db/inventory_manager_schema.sql
+          mysql -h 127.0.0.1 -uroot -proot inventory_manager_test < db/seed.sql
+
+      - name: Comprobar los tipos
+        working-directory: api
+        run: npx tsc --noEmit -p tsconfig.json
+
+      - name: Pruebas de extremo a extremo
+        working-directory: api
+        env:
+          DB_HOST: 127.0.0.1
+          DB_NAME: inventory_manager_test
+          DB_USER: root
+          DB_PASSWORD: clave_ci
+        run: npm run test:e2e
+
+      - name: Verificar la integridad de los datos
+        run: |
+          mysql -h 127.0.0.1 -uroot -proot inventory_manager_test < db/scripts/verificar_datos.sql | grep -E 'OK|FALLA'
+
+      - name: Instalar dependencias de la web
+        working-directory: web
+        run: npm ci
+
+      - name: Comprobar los tipos del cliente
+        working-directory: web
+        run: npx tsc -b --noEmit
+
+      - name: Compilar el cliente
+        working-directory: web
+        run: npm run build
