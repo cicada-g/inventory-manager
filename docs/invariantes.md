@@ -108,6 +108,12 @@ en el verificador.
 | E-22 | La sesion se renovaba en CADA peticion (una escritura por peticion) | Con 100 usuarios concurrentes la base se saturaba sin aportar nada |
 | E-23 | El script de carga usaba la fecha UTC mientras la API valida la fecha de Colombia | Las operaciones se rechazaban con FECHA_FUTURA: la API tenia razon |
 
+| E-19 | El generador del dataset de carga escapaba los valores pero no los entrecomillaba | SQL invalido al cargar los 50 negocios |
+| E-20 | Tres tablas del dataset de carga tenian un valor mas o menos de los que pedian las columnas | Error 1136 al insertar |
+| E-21 | El precio de venta podia quedar por debajo del de compra en el dataset de carga | El CHECK del esquema lo detecto: el generador no cumplia RD-05 |
+| E-22 | La sesion se renovaba en CADA peticion (una escritura por peticion) | Con 100 usuarios concurrentes la base se saturaba sin aportar nada |
+| E-23 | El script de carga usaba la fecha UTC mientras la API valida la fecha de Colombia | Las operaciones se rechazaban con FECHA_FUTURA: la API tenia razon |
+
 ### 5.1 Hallazgos de la revision de la Fase 3
 
 | # | Hallazgo | Decision tomada |

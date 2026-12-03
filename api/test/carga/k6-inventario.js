@@ -29,6 +29,12 @@ const CONTRASENA = __ENV.CONTRASENA || 'PerfCarga2026*';
 const NEGOCIOS = Number(__ENV.NEGOCIOS || 50);
 const PRODUCTOS_POR_NEGOCIO = Number(__ENV.PRODUCTOS || 10000);
 
+// La carga se puede escalar para medir la capacidad en distintos equipos.
+const VUS_LISTADOS = Number(__ENV.VUS_LISTADOS || 20);
+const VUS_OPERACIONES = Number(__ENV.VUS_OPERACIONES || 10);
+const VUS_CONCURRENCIA = Number(__ENV.VUS_CONCURRENCIA || 100);
+const DURACION = __ENV.DURACION || '40s';
+
 const tasaErrorListado = new Rate('tasa_error_listado');
 const tasaErrorOperacion = new Rate('tasa_error_operacion');
 const duracionListado = new Trend('duracion_listado_ms', true);
@@ -71,8 +77,8 @@ export const options = {
       executor: 'ramping-vus',
       startVUs: 0,
       stages: [
-        { duration: '20s', target: 20 },
-        { duration: '40s', target: 20 },
+        { duration: '10s', target: VUS_LISTADOS },
+        { duration: DURACION, target: VUS_LISTADOS },
         { duration: '10s', target: 0 },
       ],
       gracefulStop: '10s',
@@ -82,8 +88,8 @@ export const options = {
       executor: 'ramping-vus',
       startVUs: 0,
       stages: [
-        { duration: '20s', target: 10 },
-        { duration: '40s', target: 10 },
+        { duration: '10s', target: VUS_OPERACIONES },
+        { duration: DURACION, target: VUS_OPERACIONES },
         { duration: '10s', target: 0 },
       ],
       gracefulStop: '10s',
@@ -93,8 +99,8 @@ export const options = {
       executor: 'ramping-vus',
       startVUs: 0,
       stages: [
-        { duration: '30s', target: 100 },
-        { duration: '60s', target: 100 },
+        { duration: '10s', target: VUS_CONCURRENCIA },
+        { duration: DURACION, target: VUS_CONCURRENCIA },
         { duration: '10s', target: 0 },
       ],
       gracefulStop: '15s',
