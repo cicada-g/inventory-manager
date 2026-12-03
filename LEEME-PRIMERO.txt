@@ -1,0 +1,98 @@
+Inventory Manager · sistema de gestión de inventarios multiempresa
+=========================================================================
+
+TdeA · Ingeniería de Software II · 03 de diciembre de 2026
+
+Miguel Triviño · Diego Sanabria · Dumas Restrepo
+Docente: Yan Carlo Angarita Sanguino
+
+
+CÓMO USAR ESTE PAQUETE
+-----------------------
+
+1. Descomprime el ZIP donde quieras trabajar.
+
+2. Abre la carpeta 'inventory-manager' en VS Code:
+
+       code inventory-manager
+
+   VS Code preguntará si quieres instalar las extensiones recomendadas:
+   acepta. La de Docker, la de MySQL y la de Playwright son las útiles.
+
+3. Prepara el entorno (base de datos, esquema, datos y dependencias):
+
+       sh scripts/preparar_entorno.sh
+
+   Necesitas Node.js 22 o superior y MySQL 8.0 instalados.
+
+4. Arranca en dos terminales:
+
+       npm run start:dev --prefix api     # terminal 1 (API, puerto 3000)
+       npm run dev --prefix web           # terminal 2 (cliente, puerto 5173)
+
+5. Abre http://localhost:5173 e entra con:
+
+       correo:      admin@elprogreso.co
+       contraseña:  Inventario2026*
+
+
+QUÉ VER
+-------
+
+  La aplicación ............... http://localhost:5173
+  Documentación de la API ..... http://localhost:3000/api/docs
+  Estado del servicio ......... http://localhost:3000/api/v1/health
+
+  Para ver cómo cambia el sistema según el rol, entra también con
+  vendedor@elprogreso.co / Inventario2026*: el menú y los botones son
+  distintos y muchas opciones ya no están disponibles.
+
+
+DÓNDE ESTÁ TODO
+--------------
+
+  docs/guia_desarrollo.md   Guía completa: ejecutar, depurar en VS Code,
+                           ver la base de datos y publicar en GitHub.
+  docs/manuales/            Manuales de instalación, de uso y de operación.
+  docs/plan_de_pruebas.md   Plan de pruebas y trazabilidad.
+  docs/informe_pruebas_carga.md  Mediciones de rendimiento con cifras reales.
+  docs/verificacion_criterios.md  Estado de los 6 criterios de aceptación.
+  db/                       Esquema SQL (21 tablas), datos y scripts.
+  api/                      API REST (NestJS + TypeORM + MySQL).
+  web/                      Interfaz (React + TypeScript + Vite).
+  prototipo/                Las 41 pantallas estáticas del Taller N.º 9.
+
+
+PARA PUBLICARLO EN GITHUB
+-----------------------
+
+El paquete incluye el historial de Git, así que puedes subirlo tal cual:
+
+       cd inventory-manager
+       git config user.name  "Tu Nombre"
+       git config user.email "tu-correo@ejemplo.com"
+       git remote add origin https://github.com/TU-USUARIO/inventory-manager.git
+       git push -u origin main
+       git push origin develop
+
+
+DOS ADVERTENCIAS
+---------------
+
+1. El archivo .env NO viene en el paquete: lo crea el script de
+   preparación. Contiene las contraseñas de tu máquina, así que nunca
+   debe subirse a GitHub.
+
+2. El README publica las contraseñas de los datos de prueba, porque
+   son públicas y están en un repositorio de una asignatura. Si el
+   repositorio va a ser público, cámbialas antes de entregarlo.
+
+
+ESTADO DEL PROYECTO
+-------------------
+
+  61 de 61 pruebas de extremo a extremo en verde
+  25 de 25 comprobaciones de integridad de datos en verde
+  33 de 33 rutas de la interfaz verificadas con un navegador real
+  21 tablas · 24 endpoints · 5 roles · aislamiento entre negocios
+
