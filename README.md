@@ -40,6 +40,36 @@ inventory-manager/
 ## Arranque rápido
 
 ```bash
+git clone https://github.com/TU-USUARIO/inventory-manager.git
+cd inventory-manager
+code .                                   # abrir en VS Code
+sh scripts/preparar_entorno.sh           # base de datos + dependencias
+
+# dos terminales:
+npm run start:dev --prefix api           # terminal 1 · API en el 3000
+npm run dev --prefix web                 # terminal 2 · cliente en el 5173
+```
+
+Luego abre **http://localhost:5173** y entra con `admin@elprogreso.co` /
+`Inventario2026*`.
+
+| Qué | Dónde |
+| --- | --- |
+| La aplicación | http://localhost:5173 |
+| Documentación de la API (Swagger) | http://localhost:3000/api/docs |
+| Estado del servicio | http://localhost:3000/api/v1/health |
+
+En VS Code: `Ctrl+Shift+P` → **Tasks: Run Task** → «API · desarrollo» y
+«Cliente · desarrollo». Con `F5` depuras la API o el cliente.
+
+**La guía completa está en [docs/guia_desarrollo.md](docs/guia_desarrollo.md)**:
+cómo abrirlo en VS Code, cómo depurar, cómo ver la base de datos y **cómo
+publicarlo en GitHub** para entregarlo.
+
+
+### Instalación paso a paso
+
+```bash
 # 1. Base de datos: usuario, esquema y datos de prueba
 sh db/scripts/preparar_base_pruebas.sh
 
@@ -218,6 +248,7 @@ Para probar un respaldo (imprescindible: un respaldo sin restaurar no es un resp
 
 | Manual | Para quién |
 | --- | --- |
+| [guia_desarrollo.md](docs/guia_desarrollo.md) | **cómo ejecutarlo, verlo en VS Code y publicarlo en GitHub** |
 | [instalación.md](docs/manuales/instalacion.md) | quien instala el sistema |
 | [usuario.md](docs/manuales/usuario.md) | quien usa el sistema a diario |
 | [operacion.md](docs/manuales/operacion.md) | quien queda a cargo del servidor |

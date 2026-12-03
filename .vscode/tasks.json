@@ -1,0 +1,85 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Base de datos · crear y cargar",
+      "type": "shell",
+      "command": "sh db/scripts/preparar_base_pruebas.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "Dependencias · instalar (api y web)",
+      "type": "shell",
+      "command": "npm ci --prefix api && npm ci --prefix web",
+      "problemMatcher": []
+    },
+    {
+      "label": "API · compilar",
+      "type": "shell",
+      "command": "npm run build --prefix api",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "API · desarrollo (watch)",
+      "type": "shell",
+      "command": "npm run start:dev --prefix api",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": {
+          "regexp": "$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*Nest application successfully started.*",
+          "endsPattern": ".*error.*"
+        }
+      }
+    },
+    {
+      "label": "Cliente · desarrollo (Vite)",
+      "type": "shell",
+      "command": "npm run dev --prefix web",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": {
+          "regexp": "$",
+          "file": 1,
+          "location": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*ready in.*",
+          "endsPattern": ".*error.*"
+        }
+      }
+    },
+    {
+      "label": "Pruebas · extremo a extremo",
+      "type": "shell",
+      "command": "npm run test:e2e --prefix api",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      }
+      "problemMatcher": []
+    },
+    {
+      "label": "Datos · verificar integridad",
+      "type": "shell",
+      "command": "sh db/scripts/verificar.sh",
+      "problemMatcher": []
+    },
+    {
+      "label": "Interfaz · recorrer rutas con Chromium",
+      "type": "shell",
+      "command": "sh web/scripts/recorrer_rutas.sh",
+      "problemMatcher": []
+    }
+  ]
+}
