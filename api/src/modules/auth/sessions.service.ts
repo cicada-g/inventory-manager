@@ -81,12 +81,19 @@ export class SessionsService {
       return null;
     }
 
-    sesion.ultimaActividad = ahora;
-    sesion.expiraEn = new Date(
-      ahora.getTime() +
-        (sesion.recordar ? diasRecordar * 24 * 60 * 60 * 1000 : minutosInactividad * 60 * 1000),
-    );
-    await this.sesionRepo.save(sesion);
+    // La ventana de expiracion es deslizante, pero renovarla en CADA peticion
+    // significa una escritura por peticion: con cien usuarios concurrentes eso
+    // satura la base sin aporta nada. Se renueva como maximo una vez por
+    // minuto, con un desvio de un minuto sobre la ventana de inactividad.
+    const ventana =
+      sesion.recordar ? diasRecordar * 24 * 60 * 60 * 1000 : minutosInactividad * 60 * 1000;
+
+    if (ahora.getTime() - sesion.ultimaActividad.getTime() >= 60_000) {
+      sesion.ultimaActividad = ahora;
+      sesion.expiraEn = new Date(ahora.getTime() + ventana);
+      await this.sesionRepo.save(sesion);
+    }
+
     return sesion;
   }
 

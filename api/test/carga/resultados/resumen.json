@@ -1,0 +1,493 @@
+{
+    "setup_data": {
+        "sesiones": [
+            {
+                "cookie": "im_session=T3grSEJtcLobg091p1K02Z1rOTf3vrhJa843XaGfvIs; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:44 GMT; HttpOnly; SameSite=Lax",
+                "id": 1,
+                "negocio": 1,
+                "negocioId": 1
+            },
+            {
+                "cookie": "im_session=yyYn4rixdDA6Iur9bEBQ7Dpg57r4HU_TI_kjcolFGWA; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:44 GMT; HttpOnly; SameSite=Lax",
+                "id": 3,
+                "negocio": 2,
+                "negocioId": 2
+            },
+            {
+                "cookie": "im_session=XnhzX_oNVl25o-dTglPR1rGeFz5M1k-L5HTqQtfqpXw; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:45 GMT; HttpOnly; SameSite=Lax",
+                "id": 5,
+                "negocio": 3,
+                "negocioId": 3
+            },
+            {
+                "cookie": "im_session=iVZ7Zs7m8JbYSxgMb25DQBXpiwVkWBM6u6dIiMC5DzE; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:45 GMT; HttpOnly; SameSite=Lax",
+                "id": 7,
+                "negocio": 4,
+                "negocioId": 4
+            },
+            {
+                "cookie": "im_session=aNtUgCS6i5wkB-fJFdR1Wi27O9mxK2U2o_YM-1qqrfU; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:45 GMT; HttpOnly; SameSite=Lax",
+                "id": 9,
+                "negocio": 5,
+                "negocioId": 5
+            },
+            {
+                "cookie": "im_session=fU30JOv7738aCZdaoV_BwZmGA11UdaZbUguMyXMVX2g; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:46 GMT; HttpOnly; SameSite=Lax",
+                "id": 11,
+                "negocio": 6,
+                "negocioId": 6
+            },
+            {
+                "negocio": 7,
+                "negocioId": 7,
+                "cookie": "im_session=XK7hOnd6BAIGvfNYZcimlOz3gh-qzBsuKK_JioTvshw; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:46 GMT; HttpOnly; SameSite=Lax",
+                "id": 13
+            },
+            {
+                "negocioId": 8,
+                "cookie": "im_session=pnFqXRk6sdfMaFZAsdWWmSaRq-xVwJe6tUsQ-byFi2g; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:46 GMT; HttpOnly; SameSite=Lax",
+                "id": 15,
+                "negocio": 8
+            },
+            {
+                "negocioId": 9,
+                "cookie": "im_session=Cpvm_1SQKZXKE2Mt2rxXQvc-eFlIHfoBbeqPNCEL284; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:47 GMT; HttpOnly; SameSite=Lax",
+                "id": 17,
+                "negocio": 9
+            },
+            {
+                "cookie": "im_session=XMyCldJAoSk4RxgibtRlKyBZl39qMOsdBicIG3wYSGE; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:47 GMT; HttpOnly; SameSite=Lax",
+                "id": 19,
+                "negocio": 10,
+                "negocioId": 10
+            },
+            {
+                "cookie": "im_session=FmcrBmXT1seAS1lpfy9XUPMZQ5FaWHaO6zICBspqBUU; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:47 GMT; HttpOnly; SameSite=Lax",
+                "id": 21,
+                "negocio": 11,
+                "negocioId": 11
+            },
+            {
+                "cookie": "im_session=2seXjueG2lb-T6G-e-lZxqrINOsApoWIDUMh9Knniqo; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:48 GMT; HttpOnly; SameSite=Lax",
+                "id": 23,
+                "negocio": 12,
+                "negocioId": 12
+            },
+            {
+                "cookie": "im_session=ZkGINterNIsCXZR43DFOGndK3S7492zOSVDdft2Z5Mk; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:48 GMT; HttpOnly; SameSite=Lax",
+                "id": 25,
+                "negocio": 13,
+                "negocioId": 13
+            },
+            {
+                "cookie": "im_session=cuESEHJwvv8DWyFy4ulGO-4scgrKD7767fZYEXkLgEU; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:48 GMT; HttpOnly; SameSite=Lax",
+                "id": 27,
+                "negocio": 14,
+                "negocioId": 14
+            },
+            {
+                "cookie": "im_session=l9Z7fxc5EXZ8YbALx7Ovbb9TDP5eeumE2r5O-i4giYU; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:49 GMT; HttpOnly; SameSite=Lax",
+                "id": 29,
+                "negocio": 15,
+                "negocioId": 15
+            },
+            {
+                "id": 31,
+                "negocio": 16,
+                "negocioId": 16,
+                "cookie": "im_session=fPnhlEHFMuRNwHCtCdikM3oxcfvnyaGE0-wL8Xctuow; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:49 GMT; HttpOnly; SameSite=Lax"
+            },
+            {
+                "cookie": "im_session=53kHQRwM9jAuKwD5amX5ZpepeQ64tBZEQXV08uqWmV0; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:49 GMT; HttpOnly; SameSite=Lax",
+                "id": 33,
+                "negocio": 17,
+                "negocioId": 17
+            },
+            {
+                "cookie": "im_session=2rSA8aYKY2ifvWzHLzV2Jn_ZXXUVQdEnCrnNgdFCHKc; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:50 GMT; HttpOnly; SameSite=Lax",
+                "id": 35,
+                "negocio": 18,
+                "negocioId": 18
+            },
+            {
+                "cookie": "im_session=Eu_ZpClbaqEdVpaJhc9gl401OG5GWs35sAu9qnVxheA; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:50 GMT; HttpOnly; SameSite=Lax",
+                "id": 37,
+                "negocio": 19,
+                "negocioId": 19
+            },
+            {
+                "negocio": 20,
+                "negocioId": 20,
+                "cookie": "im_session=e-smm70MhsIUTSNw3QfdxHyV2AGdi_5zJLXCWZYoy8o; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:50 GMT; HttpOnly; SameSite=Lax",
+                "id": 39
+            },
+            {
+                "cookie": "im_session=7KpDDh6RuzviEa1fXRZgwCXtq-e0hybQ8Q95JCwu39A; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:50 GMT; HttpOnly; SameSite=Lax",
+                "id": 41,
+                "negocio": 21,
+                "negocioId": 21
+            },
+            {
+                "cookie": "im_session=i7eFaz9Z7WdK0PXNd37zGvm9_aqch9LFBgHSc-MFjOM; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:51 GMT; HttpOnly; SameSite=Lax",
+                "id": 43,
+                "negocio": 22,
+                "negocioId": 22
+            },
+            {
+                "cookie": "im_session=ce9oPnv5B0KdYH4FYmvuPkfvau8xzYjZKwAsCSvD0Cg; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:51 GMT; HttpOnly; SameSite=Lax",
+                "id": 45,
+                "negocio": 23,
+                "negocioId": 23
+            },
+            {
+                "cookie": "im_session=hd3wpD74mOvX2BHY4xVhvHwiTzVjMPSa1-qOAB1BEk0; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:51 GMT; HttpOnly; SameSite=Lax",
+                "id": 47,
+                "negocio": 24,
+                "negocioId": 24
+            },
+            {
+                "negocioId": 25,
+                "cookie": "im_session=O7Tp3pKtqJfMgrWR1i4LDgICy8e4zl9USSKOTANYr7k; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:52 GMT; HttpOnly; SameSite=Lax",
+                "id": 49,
+                "negocio": 25
+            },
+            {
+                "cookie": "im_session=StRivIuhR-TCGc42DgF7bxq79lKLpkHku317_gZfzBo; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:52 GMT; HttpOnly; SameSite=Lax",
+                "id": 51,
+                "negocio": 26,
+                "negocioId": 26
+            },
+            {
+                "negocioId": 27,
+                "cookie": "im_session=nyp0_G07EF1rpB_Mm8RTzoFF-c49AcrlpfpZYhvRlXU; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:52 GMT; HttpOnly; SameSite=Lax",
+                "id": 53,
+                "negocio": 27
+            },
+            {
+                "cookie": "im_session=uDGaXCDjOcRFN6a0gdjzKDY21oWr1tMZXC56wx3BBFs; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:53 GMT; HttpOnly; SameSite=Lax",
+                "id": 55,
+                "negocio": 28,
+                "negocioId": 28
+            },
+            {
+                "cookie": "im_session=m8k6N9EiZcA920ZWicaho0cogUstSd3MNzyNQlmYWHM; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:53 GMT; HttpOnly; SameSite=Lax",
+                "id": 57,
+                "negocio": 29,
+                "negocioId": 29
+            },
+            {
+                "id": 59,
+                "negocio": 30,
+                "negocioId": 30,
+                "cookie": "im_session=KwXSBoosQ9CQqqNNdQx61AA2OjCT-Yef-qU4RFztjBo; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:53 GMT; HttpOnly; SameSite=Lax"
+            },
+            {
+                "cookie": "im_session=Aj_b9FjsquRA8rzsBEDnOs4hBo6sefC1RY9pN3JS3dg; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:54 GMT; HttpOnly; SameSite=Lax",
+                "id": 61,
+                "negocio": 31,
+                "negocioId": 31
+            },
+            {
+                "id": 63,
+                "negocio": 32,
+                "negocioId": 32,
+                "cookie": "im_session=VQfZcxqQp3zWzsQcABWRlJnqjLODKmy_PMf-NvreFYs; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:54 GMT; HttpOnly; SameSite=Lax"
+            },
+            {
+                "cookie": "im_session=6SucDNUHxMHO25Tdm7-nkTeRAPlpUjF2toAvLxdi6IU; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:54 GMT; HttpOnly; SameSite=Lax",
+                "id": 65,
+                "negocio": 33,
+                "negocioId": 33
+            },
+            {
+                "cookie": "im_session=3KuCmdQF9syjPfqh6bbvwh-fsbNrqVuKHfm9ao-_KbY; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:55 GMT; HttpOnly; SameSite=Lax",
+                "id": 67,
+                "negocio": 34,
+                "negocioId": 34
+            },
+            {
+                "negocioId": 35,
+                "cookie": "im_session=ACNLsz6wrTdgcCxBLXTgpIalao_BGxXOFwZ-0tm48Xs; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:55 GMT; HttpOnly; SameSite=Lax",
+                "id": 69,
+                "negocio": 35
+            },
+            {
+                "cookie": "im_session=HbNfS2Jf9CUBPYB9t7XEFHL_cXHxteNgHkrOlsvskGM; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:55 GMT; HttpOnly; SameSite=Lax",
+                "id": 71,
+                "negocio": 36,
+                "negocioId": 36
+            },
+            {
+                "negocio": 37,
+                "negocioId": 37,
+                "cookie": "im_session=oR_Vmsea66YfJrnibgCS37RHQZ20ahHRkRGZ5x-7GNo; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:56 GMT; HttpOnly; SameSite=Lax",
+                "id": 73
+            },
+            {
+                "cookie": "im_session=24EBhFvtHNNpE5XaO3UxxWMKMSIotTZDXEOww307axc; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:56 GMT; HttpOnly; SameSite=Lax",
+                "id": 75,
+                "negocio": 38,
+                "negocioId": 38
+            },
+            {
+                "cookie": "im_session=pLVVW1OM9A5TEfCfOZruWPMg2zZz8sqQ2IHd5xEv_vA; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:56 GMT; HttpOnly; SameSite=Lax",
+                "id": 77,
+                "negocio": 39,
+                "negocioId": 39
+            },
+            {
+                "id": 79,
+                "negocio": 40,
+                "negocioId": 40,
+                "cookie": "im_session=jlfaQ9HX-Urkxt5JhPYxJjKzG3gDmUlkYwe_mM76K4o; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:57 GMT; HttpOnly; SameSite=Lax"
+            },
+            {
+                "id": 81,
+                "negocio": 41,
+                "negocioId": 41,
+                "cookie": "im_session=dGNjfsk4XPTw0aJ2fwR2tu9OcCAsL2u8q2SNlpl5K0o; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:57 GMT; HttpOnly; SameSite=Lax"
+            },
+            {
+                "negocioId": 42,
+                "cookie": "im_session=5lV5m0vTuEzzTOxbhZzC3CaPruDEii9mtKSVB57ZIm4; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:57 GMT; HttpOnly; SameSite=Lax",
+                "id": 83,
+                "negocio": 42
+            },
+            {
+                "cookie": "im_session=te7LSarHBYse5cas3rhVnIqwUlEKNxq7p-scTpZta5E; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:58 GMT; HttpOnly; SameSite=Lax",
+                "id": 85,
+                "negocio": 43,
+                "negocioId": 43
+            },
+            {
+                "id": 87,
+                "negocio": 44,
+                "negocioId": 44,
+                "cookie": "im_session=ILwPEcA-4v2cODc92_dLT4TKp9AE3aiV3eVuLHuUrk8; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:58 GMT; HttpOnly; SameSite=Lax"
+            },
+            {
+                "cookie": "im_session=RmgGslsKMOVzHkgSUmeNkI1nACOY80CQtJ1B6vp2-9c; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:58 GMT; HttpOnly; SameSite=Lax",
+                "id": 89,
+                "negocio": 45,
+                "negocioId": 45
+            },
+            {
+                "cookie": "im_session=7pYs8XRR2w2gmUdWKThKlZb1WiQ2SpcuEQYZFo421eY; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:59 GMT; HttpOnly; SameSite=Lax",
+                "id": 91,
+                "negocio": 46,
+                "negocioId": 46
+            },
+            {
+                "cookie": "im_session=k1ta420c61eNep8sA8LtzvWVLaeEO2fNxp1kI-NpVzQ; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:59 GMT; HttpOnly; SameSite=Lax",
+                "id": 93,
+                "negocio": 47,
+                "negocioId": 47
+            },
+            {
+                "cookie": "im_session=ZM62GIiiyFsc1SXdFAFxgiqrLedC4KTch5XSS9r_ClU; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:59 GMT; HttpOnly; SameSite=Lax",
+                "id": 95,
+                "negocio": 48,
+                "negocioId": 48
+            },
+            {
+                "cookie": "im_session=B8B8wUUMA2UUGL6zJMvAOVFbgmOX6dX5mPRtbWZGywU; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:18:59 GMT; HttpOnly; SameSite=Lax",
+                "id": 97,
+                "negocio": 49,
+                "negocioId": 49
+            },
+            {
+                "cookie": "im_session=r85zpb6J8io8U0oHey4ZO0RMOBWf7NnhsGNHT0-TqGs; Max-Age=1799; Path=/; Expires=Thu, 03 Dec 2026 03:19:00 GMT; HttpOnly; SameSite=Lax",
+                "id": 99,
+                "negocio": 50,
+                "negocioId": 50
+            }
+        ]
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "estado 200": {
+                    "name": "estado 200",
+                    "path": "::estado 200",
+                    "id": "188e815b6e6374ff2b2dfda559ffcad9",
+                    "passes": 1537,
+                    "fails": 0
+                },
+                "devuelve productos": {
+                    "passes": 1326,
+                    "fails": 0,
+                    "name": "devuelve productos",
+                    "path": "::devuelve productos",
+                    "id": "38c961e97b290015c441ca4ce31a875a"
+                },
+                "devuelve 10 productos": {
+                    "name": "devuelve 10 productos",
+                    "path": "::devuelve 10 productos",
+                    "id": "967ad27c31c9fa6e4e549975289f62ab",
+                    "passes": 211,
+                    "fails": 0
+                },
+                "entrada 201": {
+                    "path": "::entrada 201",
+                    "id": "2ff78d3861e54143bc5aa7b6d0ee5bf0",
+                    "passes": 0,
+                    "fails": 68,
+                    "name": "entrada 201"
+                }
+            }
+    },
+    "metrics": {
+        "http_req_failed": {
+            "passes": 136,
+            "fails": 1587,
+            "thresholds": {
+                "rate<0.02": true
+            },
+            "value": 0.07893209518282066
+        },
+        "checks": {
+            "passes": 3074,
+            "fails": 68,
+            "value": 0.9783577339274347
+        },
+        "vus": {
+            "max": 130,
+            "value": 10,
+            "min": 0
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "data_received": {
+            "count": 7979553,
+            "rate": 68116.3657720333
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 8700.276230699996,
+            "avg": 5648.870655526153,
+            "min": 48.038446,
+            "med": 6206.712874,
+            "max": 9704.687816,
+            "p(90)": 7408.8964328
+        },
+        "tasa_error_operacion": {
+            "passes": 68,
+            "fails": 0,
+            "thresholds": {
+                "rate<0.01": true
+            },
+            "value": 1
+        },
+        "http_req_duration": {
+            "min": 48.038446,
+            "med": 6002.625737,
+            "max": 9704.687816,
+            "p(90)": 7396.258605999999,
+            "p(95)": 8575.406989699992,
+            "avg": 5541.325593634935
+        },
+        "http_req_blocked": {
+            "max": 46.166494,
+            "p(90)": 0.015287599999999976,
+            "p(95)": 0.2594517999999999,
+            "avg": 0.18163351770168346,
+            "min": 0.003762,
+            "med": 0.009288
+        },
+        "http_req_sending": {
+            "max": 1.129688,
+            "p(90)": 0.040727999999999986,
+            "p(95)": 0.06646959999999989,
+            "avg": 0.031576517701683134,
+            "min": 0.010093,
+            "med": 0.026804
+        },
+        "http_reqs": {
+            "count": 1723,
+            "rate": 14.708154482489604
+        },
+        "http_req_receiving": {
+            "avg": 0.19698066569936135,
+            "min": 0.040077,
+            "med": 0.124404,
+            "max": 34.38323,
+            "p(90)": 0.1673766,
+            "p(95)": 0.3753957999999998
+        },
+        "iteration_duration": {
+            "med": 6747.212324,
+            "max": 13724.867561,
+            "p(90)": 7960.897366600001,
+            "p(95)": 9359.254508799999,
+            "avg": 6231.746407044847,
+            "min": 282.071045
+        },
+        "tasa_error_listado": {
+            "passes": 0,
+            "fails": 1537,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "duracion_listado_ms": {
+            "avg": 5822.130484034487,
+            "min": 48.038446,
+            "med": 6360.535164,
+            "max": 9704.687816,
+            "p(90)": 7431.465714,
+            "p(95)": 8719.1173686,
+            "thresholds": {
+                "p(95)<3000": true
+            }
+        },
+        "duracion_operacion_ms": {
+            "p(90)": 6260.5768775999995,
+            "p(95)": 7176.3544063,
+            "avg": 4562.550454176472,
+            "min": 156.400944,
+            "med": 5723.1591955,
+            "max": 7612.956023,
+            "thresholds": {
+                "p(95)<2000": true
+            }
+        },
+        "http_req_waiting": {
+            "max": 9704.603897,
+            "p(90)": 7396.1205614,
+            "p(95)": 8575.028355799992,
+            "avg": 5541.097036451535,
+            "min": 47.875787,
+            "med": 6002.454958
+        },
+        "http_req_connecting": {
+            "avg": 0.16637200754497972,
+            "min": 0,
+            "med": 0,
+            "max": 46.058625,
+            "p(90)": 0,
+            "p(95)": 0.17415469999999997
+        },
+        "vus_max": {
+            "value": 130,
+            "min": 130,
+            "max": 130
+        },
+        "data_sent": {
+            "count": 518977,
+            "rate": 4430.176371943708
+        },
+        "iterations": {
+            "count": 1605,
+            "rate": 13.700863577710862
+        }
+    }
+}

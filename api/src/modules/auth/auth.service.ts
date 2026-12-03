@@ -42,6 +42,7 @@ const HASH_SENUELO = '$2b$12$gESzJPI/dEo4RtMvtoriQucPc161MAs5ex9bvkZqWjp9Dm.AnEs
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
+  private readonly cacheNegocios = new Map<number, { valor: { id: number; nombreComercial: string }; expira: number }>();
 
   constructor(
     @InjectRepository(UsuarioEntity)
@@ -351,13 +352,26 @@ export class AuthService {
     };
   }
 
-  /** Nombre del negocio por id. Lo usa el guard de sesion para el contexto. */
+  /**
+   * Nombre del negocio por id. Lo usa el guard de sesion para el contexto.
+   *
+   * Va con cache: el nombre comercial cambia muy pocas veces y consultarlo en
+   * cada peticion suma una lectura sin，带来 nada.
+   */
   async datosNegocio(negocioId: number): Promise<{ id: number; nombreComercial: string } | null> {
+    const cacheado = this.cacheNegocios.get(negocioId);
+    if (cacheado && cacheado.expira > Date.now()) {
+      return cacheado.valor;
+    }
+
     const negocio = await this.negocioRepo.findOne({ where: { id: negocioId } });
     if (!negocio) {
       return null;
     }
-    return { id: negocio.id, nombreComercial: negocio.nombreComercial };
+
+    const valor = { id: negocio.id, nombreComercial: negocio.nombreComercial };
+    this.cacheNegocios.set(negocioId, { valor, expira: Date.now() + 60_000 });
+    return valor;
   }
 
   /** Estado de la cuenta: sirve para cerrar las sesiones de un usuario desactivado. */
