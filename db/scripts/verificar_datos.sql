@@ -1,14 +1,12 @@
 -- =============================================================================
 -- Inventory Manager · verificación de integridad de los datos
 -- =============================================================================
--- Comprueba que el conjunto de prueba cumple las reglas de negocio del SRS y
+-- Comprueba que la base seleccionada cumple las reglas de negocio del SRS y
 -- del SDD. Cada fila devuelve: CHECK | RESULTADO (OK/FALLA) | DETALLE
 --
--- Uso:  mysql -u root -p --default-character-set=utf8mb4 \
+-- Uso:  mysql -u usuario -p --default-character-set=utf8mb4 \
 --             -D inventory_manager < db/scripts/verificar_datos.sql
 -- =============================================================================
-
-USE inventory_manager;
 
 SELECT '--- 1. Existencia nunca negativa (RN-07, RNF-16) ---' AS ``;
 SELECT 'RN-07 · existencias no negativas' AS check_nombre,
@@ -25,6 +23,7 @@ FROM (
            CAST(SUBSTRING(numero, 5) AS UNSIGNED) AS n,
            ROW_NUMBER() OVER (PARTITION BY negocio_id ORDER BY numero) AS r
     FROM movimiento
+    WHERE numero NOT LIKE '%-AN'
 ) t WHERE n <> r;
 
 SELECT '--- 3. Detalle de movimiento válido (RD-07) ---' AS ``;
@@ -46,7 +45,7 @@ FROM (
     FROM existencia e
     LEFT JOIN movimiento_detalle d
            ON d.producto_id = e.producto_id AND d.almacen_id = e.almacen_id
-    LEFT JOIN movimiento m ON m.id = d.movimiento_id AND m.estado = 'COMPLETADO'
+    LEFT JOIN movimiento m ON m.id = d.movimiento_id
     GROUP BY e.producto_id, e.almacen_id, e.cantidad_actual
 ) t WHERE cantidad_actual <> calculado;
 
@@ -91,21 +90,21 @@ FROM (SELECT nit FROM negocio GROUP BY nit HAVING COUNT(*) > 1) t;
 SELECT '--- 8. Ajustes de bloqueo y sesión (AJ-01, AJ-02, RD-12) ---' AS ``;
 SELECT 'AJ-01 · columnas de bloqueo en usuario' AS check_nombre,
        IF((SELECT COUNT(*) FROM information_schema.columns
-           WHERE table_schema = 'inventory_manager' AND table_name = 'usuario'
+           WHERE table_schema = DATABASE() AND table_name = 'usuario'
              AND column_name IN ('intentos_fallidos', 'bloqueado_hasta')) = 2, 'OK', 'FALLA') AS resultado,
        'intentos_fallidos + bloqueado_hasta' AS detalle;
 
 SELECT 'AJ-02 · tabla sesion con token_hash como PK' AS check_nombre,
        IF((SELECT COUNT(*) FROM information_schema.table_constraints
-           WHERE table_schema = 'inventory_manager' AND table_name = 'sesion'
+           WHERE table_schema = DATABASE() AND table_name = 'sesion'
              AND constraint_type = 'PRIMARY KEY') = 1, 'OK', 'FALLA') AS resultado,
        'sesion.token_hash es la clave primaria' AS detalle;
 
 SELECT 'AJ-05 · lectura de notificación por usuario' AS check_nombre,
        IF((SELECT COUNT(*) FROM information_schema.tables
-           WHERE table_schema = 'inventory_manager' AND table_name = 'notificacion_lectura') = 1
+           WHERE table_schema = DATABASE() AND table_name = 'notificacion_lectura') = 1
           AND (SELECT COUNT(*) FROM information_schema.columns
-               WHERE table_schema = 'inventory_manager' AND table_name = 'notificacion'
+               WHERE table_schema = DATABASE() AND table_name = 'notificacion'
                  AND column_name = 'leida') = 0, 'OK', 'FALLA') AS resultado,
        'notificacion_lectura existe y notificacion.leida ya no' AS detalle;
 
@@ -200,15 +199,15 @@ FROM rol WHERE (es_predeterminado = 1 AND negocio_id IS NOT NULL)
 
 SELECT '--- 14. Invariantes de movimiento que el DDL no expresa ---' AS ``;
 
-SELECT 'RF-33 · una ENTRADA tiene proveedor' AS check_nombre,
+SELECT 'RF-33 · una ENTRADA original tiene proveedor' AS check_nombre,
        IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
        CONCAT(COUNT(*), ' entrada(s) sin proveedor') AS detalle
-FROM movimiento WHERE tipo = 'ENTRADA' AND proveedor_id IS NULL;
+FROM movimiento WHERE tipo = 'ENTRADA' AND proveedor_id IS NULL AND movimiento_anulado_id IS NULL;
 
-SELECT 'RF-34 · una SALIDA no tiene proveedor' AS check_nombre,
+SELECT 'RF-34 · una SALIDA original no tiene proveedor' AS check_nombre,
        IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
        CONCAT(COUNT(*), ' salida(s) con proveedor') AS detalle
-FROM movimiento WHERE tipo <> 'ENTRADA' AND proveedor_id IS NOT NULL;
+FROM movimiento WHERE tipo = 'SALIDA' AND proveedor_id IS NOT NULL AND movimiento_anulado_id IS NULL;
 
 SELECT 'RD-07 · un AJUSTE guarda la existencia previa' AS check_nombre,
        IF(COUNT(*) = 0, 'OK', 'FALLA') AS resultado,
