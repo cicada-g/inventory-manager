@@ -46,10 +46,11 @@ jobs:
         run: npm ci
 
       - name: Cargar el esquema y los datos de prueba
+        env:
+          MYSQL_PWD: CambiarEstaClave
         run: |
-          mysql -h 127.0.0.1 -uroot -proot -e "CREATE DATABASE IF NOT EXISTS inventory_manager_test;"
-          mysql -h 127.0.0.1 -uroot -proot inventory_manager_test < db/inventory_manager_schema.sql
-          mysql -h 127.0.0.1 -uroot -proot inventory_manager_test < db/seed.sql
+          mysql -h 127.0.0.1 -uinventory_app inventory_manager_test < db/inventory_manager_schema.sql
+          mysql -h 127.0.0.1 -uinventory_app inventory_manager_test < db/seed.sql
 
       - name: Comprobar los tipos
         working-directory: api
@@ -60,13 +61,15 @@ jobs:
         env:
           DB_HOST: 127.0.0.1
           DB_NAME: inventory_manager_test
-          DB_USER: root
-          DB_PASSWORD: clave_ci
+          DB_USER: inventory_app
+          DB_PASSWORD: CambiarEstaClave
         run: npm run test:e2e
 
       - name: Verificar la integridad de los datos
+        env:
+          MYSQL_PWD: CambiarEstaClave
         run: |
-          mysql -h 127.0.0.1 -uroot -proot inventory_manager_test < db/scripts/verificar_datos.sql | grep -E 'OK|FALLA'
+          mysql -h 127.0.0.1 -uinventory_app inventory_manager_test < db/scripts/verificar_datos.sql | grep -E 'OK|FALLA'
 
       - name: Instalar dependencias de la web
         working-directory: web
@@ -75,6 +78,11 @@ jobs:
       - name: Comprobar los tipos del cliente
         working-directory: web
         run: npx tsc -b --noEmit
+
+      - name: Compilar el cliente
+        working-directory: web
+        run: npm run build
+
 
       - name: Compilar el cliente
         working-directory: web
